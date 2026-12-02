@@ -1,4 +1,5 @@
 import FooterSecret from "@/components/FooterSecret";
+import { INSTAGRAM_URL, EXT } from "@/data/social";
 
 export default function SiteFooter() {
   return (
@@ -25,7 +26,7 @@ export default function SiteFooter() {
         <div style={{ display: "flex", gap: 56, flexWrap: "wrap", fontSize: 12.5, letterSpacing: "0.04em" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
             <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>FOLLOW</span>
-            <a href="#">인스타그램</a>
+            <a href={INSTAGRAM_URL} {...EXT}>인스타그램</a>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, lineHeight: 1.7 }}>
             <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>COMPANY</span>

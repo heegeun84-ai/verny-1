@@ -36,3 +36,39 @@ export function verifyToken(token: string | undefined, now: number = Date.now())
 export function checkPassword(pw: string): boolean {
   return pw === (process.env.DASH_PASSWORD || "1234");
 }
+
+// 로그인 시도 제한 — 무차별 대입(brute force) 방어.
+// 인스턴스 메모리 기반이라 서버리스 콜드스타트 시 초기화될 수 있지만,
+// 같은 워커가 재사용되는 동안은 유효해 자동화된 대입 공격의 속도를 크게 늦춘다.
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15분
+const RATE_LIMIT_MAX = 5; // 창(window) 내 허용 실패 횟수
+
+type Attempt = { count: number; firstAt: number };
+const attempts = new Map<string, Attempt>();
+
+function sweep(now: number) {
+  for (const [key, a] of attempts) {
+    if (now - a.firstAt > RATE_LIMIT_WINDOW_MS) attempts.delete(key);
+  }
+}
+
+export function isRateLimited(key: string, now: number = Date.now()): boolean {
+  sweep(now);
+  const a = attempts.get(key);
+  if (!a || now - a.firstAt > RATE_LIMIT_WINDOW_MS) return false;
+  return a.count >= RATE_LIMIT_MAX;
+}
+
+export function recordFailure(key: string, now: number = Date.now()): void {
+  sweep(now);
+  const a = attempts.get(key);
+  if (!a || now - a.firstAt > RATE_LIMIT_WINDOW_MS) {
+    attempts.set(key, { count: 1, firstAt: now });
+  } else {
+    a.count += 1;
+  }
+}
+
+export function clearAttempts(key: string): void {
+  attempts.delete(key);
+}
