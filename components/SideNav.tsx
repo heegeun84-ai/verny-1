@@ -107,6 +107,7 @@ export default function SideNav() {
             <span style={{ color: "var(--navy)", fontWeight: 500 }}>KR</span>
             <span>EN</span>
           </div>
+          <Link href="/#contact" style={{ letterSpacing: "0.14em" }}>CONTACT · 문의</Link>
           <span>㈜베러스 · VERNY</span>
         </div>
       </aside>

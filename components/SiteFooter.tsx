@@ -1,5 +1,5 @@
 import FooterSecret from "@/components/FooterSecret";
-import { INSTAGRAM_URL, EXT } from "@/data/social";
+import { INSTAGRAM_URL, INSTAGRAM_DM_URL, CONTACT_EMAIL, EXT } from "@/data/social";
 
 export default function SiteFooter() {
   return (
@@ -27,6 +27,11 @@ export default function SiteFooter() {
           <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
             <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>FOLLOW</span>
             <a href={INSTAGRAM_URL} {...EXT}>인스타그램</a>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
+            <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>CONTACT</span>
+            <a href={INSTAGRAM_DM_URL} {...EXT}>Instagram DM 문의</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, lineHeight: 1.7 }}>
             <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>COMPANY</span>

@@ -5,6 +5,7 @@ import Story from "@/components/Story";
 import Detail from "@/components/Detail";
 import Lookbook from "@/components/Lookbook";
 import InstaFeed from "@/components/InstaFeed";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Detail />
       <Lookbook />
       <InstaFeed />
+      <Contact />
     </Shell>
   );
 }
