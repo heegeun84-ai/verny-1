@@ -12,7 +12,8 @@ export type TrackEvent = {
 const TYPES = new Set(["pageview", "scroll", "click"]);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SCROLL_VALUES = new Set(["25", "50", "75", "100"]);
-const CLICK_VALUES = new Set(["store", "order_submit"]);
+// dm·email = 입점·답례품 문의 클릭 (현재 사이트의 최종 전환). store·order_submit은 과거 데이터 호환용.
+const CLICK_VALUES = new Set(["dm", "email", "store", "order_submit"]);
 const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|headless|lighthouse/i;
 
 export function isBot(ua: string | null): boolean {

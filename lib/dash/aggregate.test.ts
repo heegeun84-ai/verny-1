@@ -23,7 +23,7 @@ const events: EventRow[] = [
   ev({ ts: "2026-08-03T05:05:00Z", type: "click", path: "/order", value: "order_submit" }),
   // V2/S2: 오늘, 최근 5분 이내(실시간), 메인만 보고 스토어 클릭. desktop.
   ev({ ts: "2026-08-03T05:58:00Z", path: "/", vid: V2, sid: S2, device: "desktop" }),
-  ev({ ts: "2026-08-03T05:59:00Z", type: "click", path: "/", value: "store", vid: V2, sid: S2, device: "desktop" }),
+  ev({ ts: "2026-08-03T05:59:00Z", type: "click", path: "/", value: "dm", vid: V2, sid: S2, device: "desktop" }),
   // V2: 어제 방문 (오늘 아님)
   ev({ ts: "2026-08-02T05:00:00Z", path: "/story", vid: V2, sid: "cccccccc-cccc-cccc-cccc-cccccccccccc", device: "desktop" }),
 ];
@@ -50,15 +50,15 @@ describe("aggregate (KST 기준)", () => {
     expect(main?.avgScroll).toBe(100); // 스크롤 이벤트 있는 세션만 평균
     expect(d.pages.find((p) => p.path === "/socks")?.avgScroll).toBe(75);
   });
-  it("퍼널: 방문2 → 제품열람1 → 구매안내1 → 스토어클릭1", () => {
-    expect(d.funnel.map((f) => f.label)).toEqual(["사이트 방문", "제품 열람", "구매 안내 열람", "스토어 클릭"]);
-    expect(d.funnel.map((f) => f.count)).toEqual([2, 1, 1, 1]);
+  it("퍼널: 방문2 → 제품열람1 → 문의클릭1", () => {
+    expect(d.funnel.map((f) => f.label)).toEqual(["사이트 방문", "제품 열람", "문의 클릭"]);
+    expect(d.funnel.map((f) => f.count)).toEqual([2, 1, 1]);
     expect(d.funnel[0].rate).toBe(100);
-    expect(d.funnel[3].rate).toBe(50);
+    expect(d.funnel[2].rate).toBe(50);
   });
-  it("여정: 최신 세션이 먼저, V2 여정에 스토어 클릭 스텝 포함", () => {
+  it("여정: 최신 세션이 먼저, V2 여정에 DM 문의 스텝 포함", () => {
     expect(d.journeys[0].sid).toBe(S2);
-    expect(d.journeys[0].steps.map((s) => s.label)).toEqual(["/", "스토어 클릭"]);
+    expect(d.journeys[0].steps.map((s) => s.label)).toEqual(["/", "DM 문의"]);
     expect(d.journeys[1].steps[0]).toEqual({ label: "/", scroll: 100 });
   });
   it("유입: google 1건", () => {

@@ -28,6 +28,8 @@ function uniq<T>(arr: T[]): T[] {
   return [...new Set(arr)];
 }
 
+const CLICK_LABEL: Record<string, string> = { dm: "DM 문의", email: "메일 문의", store: "스토어 클릭", order_submit: "주문 제출" };
+
 export function aggregate(events: EventRow[], now: Date, rangeDays: number): DashData {
   const todayKey = dayKey(now);
   const pv = events.filter((e) => e.type === "pageview");
@@ -97,15 +99,13 @@ export function aggregate(events: EventRow[], now: Date, rangeDays: number): Das
   // 퍼널 (기간 내 고유 방문자 기준)
   const vids = uniq(rangedPv.map((e) => e.vid));
   const productVids = uniq(rangedPv.filter((e) => PRODUCT_PATHS.has(e.path)).map((e) => e.vid));
-  const guideVids = uniq(ranged.filter((e) => e.type === "pageview" && e.path === "/order").map((e) => e.vid));
-  // 구매는 스마트스토어로 일원화 — 스토어 클릭이 최종 전환
-  const storeVids = uniq(ranged.filter((e) => e.type === "click" && e.value === "store").map((e) => e.vid));
+  // 브랜드·B2B 사이트 — 입점·답례품 문의(DM·메일) 클릭이 최종 전환
+  const inquiryVids = uniq(ranged.filter((e) => e.type === "click" && (e.value === "dm" || e.value === "email")).map((e) => e.vid));
   const base = vids.length || 1;
   const funnel = [
     { label: "사이트 방문", count: vids.length },
     { label: "제품 열람", count: productVids.length },
-    { label: "구매 안내 열람", count: guideVids.length },
-    { label: "스토어 클릭", count: storeVids.length },
+    { label: "문의 클릭", count: inquiryVids.length },
   ].map((f) => ({ ...f, rate: Math.round((f.count / base) * 100) }));
 
   // 방문자 여정 (최근 20세션, 최신순)
@@ -126,7 +126,7 @@ export function aggregate(events: EventRow[], now: Date, rangeDays: number): Das
         .filter((e) => e.type === "pageview" || e.type === "click")
         .map((e) =>
           e.type === "click"
-            ? { label: e.value === "order_submit" ? "주문 제출" : "스토어 클릭", scroll: null }
+            ? { label: CLICK_LABEL[e.value ?? ""] ?? "클릭", scroll: null }
             : { label: e.path, scroll: scrollMaxAll.get(`${e.sid}|${e.path}`) ?? null }
         ),
     }));

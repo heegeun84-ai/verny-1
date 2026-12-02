@@ -26,8 +26,10 @@ describe("parseEvent", () => {
     expect(parseEvent({ ...base, type: "scroll", value: "50" })?.value).toBe("50");
     expect(parseEvent({ ...base, type: "scroll", value: "33" })).toBeNull();
   });
-  it("click은 store/order_submit만 허용", () => {
+  it("click은 dm/email/store/order_submit만 허용", () => {
     expect(parseEvent({ ...base, type: "click", value: "order_submit" })?.value).toBe("order_submit");
+    expect(parseEvent({ ...base, type: "click", value: "dm" })?.value).toBe("dm");
+    expect(parseEvent({ ...base, type: "click", value: "email" })?.value).toBe("email");
     expect(parseEvent({ ...base, type: "click", value: "xss" })).toBeNull();
   });
   it("device가 이상하면 null로 정규화", () => {

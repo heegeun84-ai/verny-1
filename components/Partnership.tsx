@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
-import { INSTAGRAM_DM_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_NAME, EXT } from "@/data/social";
+import { INSTAGRAM_DM_URL, CONTACT_EMAIL, EXT } from "@/data/social";
 
 // B2B · 입점 & 답례품 안내 — Contact 섹션 바로 위. 연락처는 data/social.ts 단일 소스.
 const POINTS: [string, string][] = [
   ["패키지 구성", "고급 선물박스 + 전용 쇼핑백 + 맞춤 인사 카드 지원"],
   ["입점 · 제휴", "오프라인 매장 시딩 / 온라인 폐쇄몰 · 복지몰 입점 협의"],
-  ["문의 채널", `전화 ${CONTACT_PHONE} (${CONTACT_PHONE_NAME}) · Instagram DM (@verny.official) · 메일 (${CONTACT_EMAIL})`],
+  ["문의 채널", `Instagram DM (@verny.official) · 메일 (${CONTACT_EMAIL})`],
 ];
 
 export default function Partnership() {
@@ -51,7 +51,6 @@ export default function Partnership() {
             <div className="cta-row" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href={INSTAGRAM_DM_URL} {...EXT} className="btn btn-gold">Instagram DM 문의</a>
               <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-ghost">이메일 문의</a>
-              <a href={`tel:${CONTACT_PHONE}`} className="btn btn-ghost">전화 문의</a>
             </div>
           </div>
         </Reveal>

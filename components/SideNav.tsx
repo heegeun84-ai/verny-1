@@ -11,6 +11,7 @@ const LINKS = [
   { no: "04", label: "Details", href: "/details" },
   { no: "05", label: "Lookbook", href: "/lookbook" },
   { no: "06", label: "Instagram", href: "/instagram" },
+  { no: "07", label: "Partnership", href: "/#partnership" },
 ];
 
 function Wordmark({ size = 26 }: { size?: number }) {

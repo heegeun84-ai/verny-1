@@ -1,11 +1,12 @@
 "use client";
 
-// 보이지 않는 방문 추적기 — 페이지뷰·스크롤 깊이·스마트스토어 클릭을 수집한다.
+// 보이지 않는 방문 추적기 — 페이지뷰·스크롤 깊이·문의(DM·메일)·스마트스토어 클릭을 수집한다.
 // 스크롤은 같은 (세션, 경로)에 여러 번 전송될 수 있고, 대시보드 집계에서 최댓값을 쓴다.
 import { useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@/lib/track";
 import { STORE_URL } from "@/data/shop";
+import { INSTAGRAM_DM_URL } from "@/data/social";
 
 export default function Tracker() {
   const pathname = usePathname();
@@ -55,11 +56,15 @@ export default function Tracker() {
     };
   }, [flushScroll]);
 
-  // 스마트스토어 링크 클릭 감지 (문서 위임 — 기존 컴포넌트 수정 불필요)
+  // 문의(DM·메일)·스마트스토어 링크 클릭 감지 (문서 위임 — 기존 컴포넌트 수정 불필요)
   useEffect(() => {
     function onClick(e: MouseEvent) {
       const a = (e.target as HTMLElement).closest?.("a[href]") as HTMLAnchorElement | null;
-      if (a && a.href.startsWith(STORE_URL)) track("click", { value: "store" });
+      if (!a) return;
+      const path = window.location.pathname;
+      if (a.href.startsWith(INSTAGRAM_DM_URL)) track("click", { path, value: "dm" });
+      else if (a.href.startsWith("mailto:")) track("click", { path, value: "email" });
+      else if (a.href.startsWith(STORE_URL)) track("click", { path, value: "store" });
     }
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
