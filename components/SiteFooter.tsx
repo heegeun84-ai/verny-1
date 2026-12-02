@@ -1,4 +1,3 @@
-import { SHOP, EXT } from "@/data/shop";
 import FooterSecret from "@/components/FooterSecret";
 
 export default function SiteFooter() {
@@ -25,8 +24,7 @@ export default function SiteFooter() {
 
         <div style={{ display: "flex", gap: 56, flexWrap: "wrap", fontSize: 12.5, letterSpacing: "0.04em" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-            <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>SHOP</span>
-            <a href={SHOP.store} {...EXT}>네이버 스마트스토어</a>
+            <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>FOLLOW</span>
             <a href="#">인스타그램</a>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, lineHeight: 1.7 }}>

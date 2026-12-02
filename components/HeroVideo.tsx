@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { SHOP, EXT } from "@/data/shop";
 
 export default function HeroVideo() {
   const ref = useRef<HTMLElement>(null);
@@ -127,7 +126,6 @@ export default function HeroVideo() {
           padding: "0 24px",
         }}
       >
-        <a href={SHOP.store} {...EXT} className="btn btn-gold">Shop</a>
         <a
           href="#product"
           className="btn"

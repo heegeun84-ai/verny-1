@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { type Sock } from "@/data/lookbook";
-import { SHOP, EXT } from "@/data/shop";
 import Reveal from "./Reveal";
 
 const COLORS: { key: Sock; label: string; dot: string; img: string }[] = [
@@ -64,8 +63,6 @@ export default function Showcase() {
               <div><div style={{ color: "var(--navy)" }}>ORIGIN</div>Made in Korea</div>
               <div><div style={{ color: "var(--navy)" }}>SET</div>3 pairs</div>
             </div>
-
-            <a href={SHOP.socks} {...EXT} className="btn">Shop</a>
           </div>
         </Reveal>
       </div>

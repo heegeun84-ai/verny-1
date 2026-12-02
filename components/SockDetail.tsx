@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { SHOP, EXT } from "@/data/shop";
 import Reveal from "./Reveal";
 
 // 세 색상 공통 구조 — 양말마다 동일하게 표기
@@ -105,9 +104,6 @@ export default function SockDetail() {
                 <div style={{ fontSize: 14, color: "var(--ink)" }}>{s.v}</div>
               </div>
             ))}
-          </div>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 30 }}>
-            <a href={SHOP.socks} {...EXT} className="btn btn-gold">Shop</a>
           </div>
         </div>
       </section>
