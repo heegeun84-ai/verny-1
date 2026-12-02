@@ -13,7 +13,7 @@ const FEATS: [string, string][] = [
 const COLORS = [
   {
     no: "01",
-    label: "Deep Navy",
+    label: "Dark Navy",
     dot: "#22304f",
     img: "/lib/socks/u-navy.webp",
     note: "어떤 슈트에도 어울리는 기본.",

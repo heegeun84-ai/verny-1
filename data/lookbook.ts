@@ -58,7 +58,7 @@ export const FOOT: LookItem[] = [
 // Product cuts — cool shell-white, no label.
 export const PRODUCT: Record<Sock | "trio", { src: string; alt: string }> = {
   trio: { src: "/lib/product/pt-trio-cool.webp", alt: "리브 정장 양말 3족 세트" },
-  navy: { src: "/lib/product/pn-navy-cool.webp", alt: "딥 네이비 리브 정장 양말" },
+  navy: { src: "/lib/product/pn-navy-cool.webp", alt: "다크 네이비 리브 정장 양말" },
   charcoal: { src: "/lib/product/pc-charcoal-cool.webp", alt: "차콜 리브 정장 양말" },
   black: { src: "/lib/product/pb-black-cool.webp", alt: "블랙 리브 정장 양말" },
   brown: { src: "/lib/socks/u-brown.webp", alt: "브라운 리브 정장 양말" },
