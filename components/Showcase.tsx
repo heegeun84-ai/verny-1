@@ -9,6 +9,7 @@ const COLORS: { key: Sock; label: string; dot: string; img: string }[] = [
   { key: "navy", label: "Deep Navy", dot: "#22304f", img: "/lib/socks/u-navy.webp" },
   { key: "charcoal", label: "Charcoal", dot: "#484b50", img: "/lib/socks/u-charcoal2.webp" },
   { key: "black", label: "Black", dot: "#1c1c1e", img: "/lib/socks/u-black.webp" },
+  { key: "brown", label: "Brown", dot: "#4a302c", img: "/lib/socks/u-brown.webp" },
 ];
 
 export default function Showcase() {
@@ -44,7 +45,7 @@ export default function Showcase() {
                   key={c.key}
                   onClick={() => setColor(c.key)}
                   aria-label={c.label}
-                  style={{ width: 84, display: "flex", flexDirection: "column", alignItems: "center", gap: 9, background: "none", border: "none", cursor: "pointer" }}
+                  style={{ width: 76, display: "flex", flexDirection: "column", alignItems: "center", gap: 9, background: "none", border: "none", cursor: "pointer" }}
                 >
                   <span
                     style={{
@@ -61,7 +62,7 @@ export default function Showcase() {
             <div style={{ display: "flex", gap: 30, marginBottom: 34, fontSize: 12, color: "var(--ink-soft)", letterSpacing: "0.04em" }}>
               <div><div style={{ color: "var(--navy)" }}>SIZE</div>FREE 250–280</div>
               <div><div style={{ color: "var(--navy)" }}>ORIGIN</div>Made in Korea</div>
-              <div><div style={{ color: "var(--navy)" }}>SET</div>3 pairs</div>
+              <div><div style={{ color: "var(--navy)" }}>SET</div>3 pairs · 4 colors</div>
             </div>
           </div>
         </Reveal>

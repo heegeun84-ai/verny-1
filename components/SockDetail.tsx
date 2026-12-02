@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
 
-// 세 색상 공통 구조 — 양말마다 동일하게 표기
+// 네 색상 공통 구조 — 양말마다 동일하게 표기
 const FEATS: [string, string][] = [
   ["립 8:2 조직", "종일 흘러내리지 않는 밀착"],
   ["6cm 커프밴드", "혈류 방해 없는 적정 압박"],
@@ -35,25 +35,33 @@ const COLORS = [
     note: "가장 격식 있는 자리, 포멀웨어에.",
     pantone: "2336C",
   },
+  {
+    no: "04",
+    label: "Brown",
+    dot: "#4a302c",
+    img: "/lib/socks/u-brown.webp",
+    note: "네이비·브라운 슈트와 재킷에 깊이를 더하는 컬러.",
+    pantone: null,
+  },
 ];
 
 const SPEC = [
   { k: "SIZE", v: "FREE 250–280" },
   { k: "LENGTH", v: "28cm 드레스" },
   { k: "ORIGIN", v: "Made in Korea" },
-  { k: "SET", v: "3 pairs" },
+  { k: "SET", v: "3 pairs · 4 colors" },
 ];
 
 export default function SockDetail() {
   return (
     <>
-      {/* 3 컬러 */}
+      {/* 4 컬러 */}
       <section id="product" className="section" style={{ background: "var(--paper)" }}>
         <Reveal>
           <div style={{ textAlign: "center", marginBottom: "clamp(48px,6vw,80px)" }}>
             <span className="eyebrow">The Socks</span>
             <h2 className="serif" style={{ fontSize: "clamp(30px,4.4vw,52px)", fontWeight: 500, color: "var(--navy)", margin: "10px 0 0" }}>
-              Three Colors
+              Four Colors
             </h2>
           </div>
         </Reveal>
@@ -85,7 +93,7 @@ export default function SockDetail() {
 
                   <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
                     <span style={{ width: 15, height: 15, borderRadius: 3, background: c.dot, border: "1px solid var(--line)" }} />
-                    <span style={{ fontSize: 11, letterSpacing: "0.06em", color: "var(--ink-soft)" }}>Pantone {c.pantone}</span>
+                    <span style={{ fontSize: 11, letterSpacing: "0.06em", color: "var(--ink-soft)" }}>{c.pantone ? `Pantone ${c.pantone}` : c.label}</span>
                   </div>
                 </div>
               </div>

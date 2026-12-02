@@ -2,7 +2,7 @@
 // Files live in public/lib/** (webp). All lookbook & foot shots are 4:5 (928x1152).
 // Studio & product cuts are 4:5 as well. See agent-input/verny-lib for source PNGs.
 
-export type Sock = "navy" | "charcoal" | "black";
+export type Sock = "navy" | "charcoal" | "black" | "brown";
 
 export interface LookItem {
   src: string;
@@ -57,10 +57,11 @@ export const FOOT: LookItem[] = [
 
 // Product cuts — cool shell-white, no label.
 export const PRODUCT: Record<Sock | "trio", { src: string; alt: string }> = {
-  trio: { src: "/lib/product/pt-trio-cool.webp", alt: "3색 리브 정장 양말" },
+  trio: { src: "/lib/product/pt-trio-cool.webp", alt: "리브 정장 양말 3족 세트" },
   navy: { src: "/lib/product/pn-navy-cool.webp", alt: "딥 네이비 리브 정장 양말" },
   charcoal: { src: "/lib/product/pc-charcoal-cool.webp", alt: "차콜 리브 정장 양말" },
   black: { src: "/lib/product/pb-black-cool.webp", alt: "블랙 리브 정장 양말" },
+  brown: { src: "/lib/socks/u-brown.webp", alt: "브라운 리브 정장 양말" },
 };
 
 export const STUDIO = {
@@ -75,5 +76,5 @@ export const SPEC = {
   blend: "면 80 · 폴리에스터 14 · 라이크라 3 · 나일론 3",
   origin: "MADE IN KOREA",
   maker: "㈜베러스 (BETTERUS)",
-  colors: ["black", "navy", "charcoal"] as Sock[],
+  colors: ["black", "navy", "charcoal", "brown"] as Sock[],
 };
