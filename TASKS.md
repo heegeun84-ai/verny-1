@@ -33,7 +33,7 @@
 | 히어로 바로 아래로 배치, 탄생 스토리·NG/OK 비교·셀프 체크·구매 CTA 구성 | main `923f72c` | 사이트 첫 화면에서 바로 노출 |
 | 4컬러 표기 통일 — 블랙 · 다크네이비 · 차콜 · 브라운 / Black · Dark Navy · Charcoal · Brown | main `0010636`, `bd5a9df` | `app/layout.tsx`(메타·JSON-LD), `Showcase`, `SockDetail`, `Partnership`, `WhyVerny` 모두 일치. 브라운 누락 없음 |
 | NG 원본 6컷 웹 최적화 | `public/lib/ng/` (1200×800 WebP, 합계 432KB) | 드라이브 원본과 픽셀 동일(리사이즈만) |
-| B2B·답례품 문의 연결 | `components/SelfCheck.tsx` → `#partnership` | `components/Partnership.tsx` 섹션으로 이동 |
+| B2B·답례품 문의 연결 | `components/SelfCheck.tsx` → Instagram DM · `#partnership` (스마트스토어 링크 제거) | `components/Partnership.tsx` 섹션으로 이동 |
 | Why VERNY 카피에 4컬러·기프트 패키지 안내 추가 | `components/WhyVerny.tsx` | D2C→B2B 동선 |
 
 ### NG 6컷 파일 매핑
@@ -62,7 +62,7 @@
 
 - [ ] **`Why VERNY` 내비 노출** — `components/SideNav.tsx`의 `LINKS`는 `01 Home ~ 07 Partnership` 7개다. `#why` 앵커를 넣으려면 번호 재정렬과 모바일 드로어 확인이 필요해 디자인 승인 후 진행한다.
 - [ ] **비교 표 열 머리글** — `WhyVerny.tsx`의 `COMPARE` 표는 `길이/밀착/인상` 행만 있고 열 제목(일반 / VERNY)이 없다. 이미지 라벨(NG·OK)로 유추되지만, 스크린리더·모바일 가독성을 위해 열 머리글 행을 추가하는 편이 좋다.
-- [ ] **제품 딥링크** — `data/shop.ts`의 `socks`·`giftSet`이 현재 스토어 홈(`betterus316`)으로 통일되어 있다. 낱개·세트 상품 URL을 받으면 값만 교체.
+- ~~제품 딥링크~~ — 취소. 스마트스토어는 폐쇄몰로 운영하므로 사이트에서 링크하지 않는다(2026-12-03 결정). 구매 문의는 Instagram DM으로 받는다.
 - [ ] **페이지별 OG 이미지** — 루트만 `hero-ad.jpg`를 쓰고 `/socks`·`/story`·`/lookbook`·`/instagram`은 타이틀만 있다(`app/*/page.tsx`의 `metadata`). 페이지 대표 컷으로 OG를 채운다.
 - [ ] **NG 섹션 성능 점검** — 섹션은 첫 화면 아래라 `next/image` 기본 지연 로딩을 유지한다. 발목 인셋 `sizes="140px"`가 실제 표시 크기와 맞는지 Lighthouse로 확인.
 

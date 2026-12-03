@@ -2,7 +2,7 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
 
-// Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → 구매·B2B 문의
+// Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → DM·B2B 문의
 const CASES: { key: string; role: string; line: string }[] = [
   { key: "dealer", role: "수입차 딜러", line: "고객은 계약서보다 먼저, 맞은편에 앉은 당신의 발목을 봅니다." },
   { key: "tax", role: "회계사 · 세무사", line: "숫자는 완벽한데, 바지 밑단 아래 정강이가 드러나 있다면." },

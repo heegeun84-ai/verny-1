@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { STORE_URL } from "@/data/shop";
-import { EXT } from "@/data/social";
+import { INSTAGRAM_DM_URL, EXT } from "@/data/social";
 
-// "나도 그런가?" 셀프 체크 — 체크 수에 따라 메시지, 구매(스마트스토어)·단체 문의로 연결
+// "나도 그런가?" 셀프 체크 — 체크 수에 따라 메시지, 인스타그램 DM 문의·단체 문의로 연결 (스마트스토어는 폐쇄몰 운영 — 링크 금지)
 const ITEMS = [
   "앉아서 다리를 꼬면 바지 밑단 아래로 맨살이 보인다",
   "오후가 되면 양말이 흘러내려 발목에 주름이 잡힌다",
@@ -55,7 +54,7 @@ export default function SelfCheck() {
         {msg}
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <a href={STORE_URL} {...EXT} className="btn btn-gold">스마트스토어에서 보기</a>
+        <a href={INSTAGRAM_DM_URL} {...EXT} className="btn btn-gold">Instagram DM 문의</a>
         <a href="#partnership" className="btn btn-ghost">단체 · 답례품 문의</a>
       </div>
     </div>
