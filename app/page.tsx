@@ -5,6 +5,7 @@ import Story from "@/components/Story";
 import Detail from "@/components/Detail";
 import Lookbook from "@/components/Lookbook";
 import InstaFeed from "@/components/InstaFeed";
+import WhyVerny from "@/components/WhyVerny";
 import Partnership from "@/components/Partnership";
 import Contact from "@/components/Contact";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Detail />
       <Lookbook />
       <InstaFeed />
+      <WhyVerny />
       <Partnership />
       <Contact />
     </Shell>
