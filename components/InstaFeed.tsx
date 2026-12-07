@@ -6,6 +6,7 @@ import { INSTAGRAM_URL, EXT } from "@/data/social";
 
 // 착용 컷 갤러리 — 실제 계정 지표와 혼동되지 않도록 가상 계정·좋아요·댓글은 표시하지 않는다.
 // 앉아서 양말이 보이는 장면·발목 클로즈업만 (서 있는 전신 컷 제외, Lookbook과 중복 없음)
+// 제외: ig/post6 · ig/post9 — 바지단이 무릎까지 말려 양말이 타이즈처럼 보임 (2026-12-07 사용자 지적)
 const PHOTOS: string[] = [
   "/lib/ig/a5.webp",
   "/lib/ig/lb6.webp",
@@ -13,9 +14,9 @@ const PHOTOS: string[] = [
   "/lib/ig/post1.webp",
   "/lib/ig/lb1.webp",
   "/lib/ig/new8.webp",
-  "/lib/ig/post6.webp",
+  "/lib/foot/sb4-brogue-navy.webp",
   "/lib/ig/lb2.webp",
-  "/lib/ig/post9.webp",
+  "/lib/foot/fd4.webp",
   "/lib/ig/lb7.webp",
 ];
 
