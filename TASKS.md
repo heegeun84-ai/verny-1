@@ -53,6 +53,7 @@
 - "같은 사람, 같은 자세, 다른 인상" 비교는 `components/NgOkCompare.tsx`(직군 탭 + 드래그/레인지 슬라이더)로 교체.
 - 룩북 `LOOKBOOK`은 OK 6컷을 열마다 2장씩 분산 배치(CSS columns), 오래된 4컷(sa4·post5·new9·a2) 제외 → 18컷.
 - 표시광고 리스크: AI 연출 이미지이므로 슬라이더 하단에 "연출 이미지" 표기. 실촬영 확보 시 교체(`docs/PHOTO_BRIEF.md`).
+- **혼주석 NG/OK (이미지 대기)** — 코드 자리 완료. `public/lib/ng/wedding-{ng,ok,ankle}.webp`가 생기면 모자이크 전폭 타일·비교 탭 자동 노출. 프롬프트·변환 절차: `docs/PHOTO_BRIEF.md` 하단, `scripts/ng-pair.py`.
 
 ---
 

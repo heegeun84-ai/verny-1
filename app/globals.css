@@ -94,6 +94,7 @@ a { color: inherit; text-decoration: none; }
 .ng-bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(150px, 17vw, 230px); grid-auto-flow: dense; gap: clamp(10px, 1.6vw, 18px); }
 .ng-bento > * { height: 100%; }
 .ng-w2 { grid-column: span 2; }
+.ng-w3 { grid-column: span 3; }
 .ng-h2 { grid-row: span 2; }
 .ng-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; font-size: 11px; letter-spacing: 0.16em; font-weight: 600; color: #fff; background: rgba(150,30,30,0.9); border-radius: 2px; }
 .ng-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 12px; display: flex; flex-direction: column; gap: 4px; color: #fff; background: linear-gradient(to top, rgba(10,14,26,.82), rgba(10,14,26,0)); }
@@ -101,6 +102,8 @@ a { color: inherit; text-decoration: none; }
 .ng-cap span { font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,.85); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 700px) {
   .ng-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; }
+  .ng-w3 { grid-column: span 2; }
+  .ng-w3 .ng-cap span { display: -webkit-box; }
   .ng-cap span { display: none; }
   .ng-w2 .ng-cap span { display: -webkit-box; }
 }

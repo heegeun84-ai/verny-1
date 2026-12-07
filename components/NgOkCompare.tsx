@@ -4,16 +4,9 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 // 같은 사람 · 같은 자세 — NG(짧은 길이·흘러내림) ↔ OK(VERNY 장목) 드래그 비교
-const ROLES = [
-  { key: "dealer", label: "수입차 딜러" },
-  { key: "sales", label: "보험 · 영업" },
-  { key: "executive", label: "임원 · PB" },
-  { key: "lawyer", label: "변호사" },
-  { key: "tax", label: "회계 · 세무" },
-  { key: "doctor", label: "의사" },
-];
+export type Role = { key: string; label: string };
 
-export default function NgOkCompare() {
+export default function NgOkCompare({ roles: ROLES }: { roles: Role[] }) {
   const [role, setRole] = useState(ROLES[0].key);
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);

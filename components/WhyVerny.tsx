@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Image from "next/image";
 import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
@@ -13,7 +15,22 @@ const TILES: Tile[] = [
   { key: "executive", role: "임원 · PB", line: "VIP 앞에서 다리를 꼬는 순간, 품격이 그대로 드러납니다.", src: "/lib/ng/executive-wide.webp", cls: "ng-w2", pos: "50% 60%" },
   { key: "lawyer", role: "변호사", line: "신뢰를 설득하는 자리, 디테일 하나가 무게를 덜어냅니다.", src: "/lib/ng/lawyer-macro.webp", cls: "" },
   { key: "sales", role: "보험설계사 · 영업직", line: "고객의 거실 소파, 상담 테이블, 계약서 앞. 하루에도 몇 번씩 마주 앉는 사람의 발목은 생각보다 자주 보입니다.", src: "/lib/ng/sales-ng.webp", cls: "ng-w2", pos: "50% 60%" },
+  // 혼주석 — 다리를 꼬지 않아도 앉으면 바지단이 올라간다. 이미지(public/lib/ng/wedding-*.webp)가 들어오면 자동 노출
+  { key: "wedding", role: "혼주 · 신랑 신부 아버지", line: "다리를 꼬지 않아도, 앉으면 바지단은 올라갑니다. 그리고 혼주석의 그 장면은 평생 남는 사진이 됩니다.", src: "/lib/ng/wedding-ng.webp", cls: "ng-w3 ng-h2", pos: "50% 72%", inset: true },
 ];
+
+// 이미지 파일이 실제로 있는 타일만 노출 (빌드 시 확인) — 새 직군은 파일만 추가하면 켜진다
+const has = (src: string) => existsSync(join(process.cwd(), "public", src));
+const SHOWN = TILES.filter((t) => !t.src || (has(t.src) && (!t.inset || has(`/lib/ng/${t.key}-ankle.webp`))));
+const PAIRS = [
+  { key: "dealer", label: "수입차 딜러" },
+  { key: "sales", label: "보험 · 영업" },
+  { key: "executive", label: "임원 · PB" },
+  { key: "lawyer", label: "변호사" },
+  { key: "tax", label: "회계 · 세무" },
+  { key: "doctor", label: "의사" },
+  { key: "wedding", label: "혼주석" },
+].filter((r) => has(`/lib/ng/${r.key}-ng.webp`) && has(`/lib/ng/${r.key}-ok.webp`));
 
 const COMPARE: [string, string, string][] = [
   ["길이", "기장이 짧아 앉으면 바지 밑단 아래로 맨살 노출", "종아리까지 올라오는 장목 설계"],
@@ -44,7 +61,7 @@ export default function WhyVerny() {
 
         {/* 2. 공감 — 직군별 NG, 구도를 섞은 모자이크 */}
         <div className="ng-bento">
-          {TILES.map((t, i) => (
+          {SHOWN.map((t, i) => (
             <Reveal key={t.key} delay={(i % 3) * 0.06} className={t.cls} style={{ minHeight: 0 }}>
               {t.src ? (
                 <figure style={{ margin: 0, position: "relative", height: "100%", overflow: "hidden", borderRadius: 2, border: "1px solid var(--line)" }}>
@@ -52,12 +69,12 @@ export default function WhyVerny() {
                     src={t.src}
                     alt={`${t.role} — 양말이 짧거나 흘러내려 발목 맨살이 드러난 NG 예시`}
                     fill
-                    sizes={t.cls.includes("ng-w2") ? "(max-width: 700px) 92vw, 720px" : "(max-width: 700px) 46vw, 360px"}
+                    sizes={/ng-w[23]/.test(t.cls) ? "(max-width: 700px) 92vw, 720px" : "(max-width: 700px) 46vw, 360px"}
                     style={{ objectFit: "cover", objectPosition: t.pos ?? "50% 50%" }}
                   />
                   <span className="ng-badge">NG</span>
                   {t.inset && (
-                    <div style={{ position: "absolute", top: 12, right: 12, width: "26%", aspectRatio: "1", borderRadius: "50%", overflow: "hidden", border: "3px solid rgba(150,30,30,0.9)", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}>
+                    <div style={{ position: "absolute", top: 12, right: 12, width: t.cls.includes("ng-w3") ? "17%" : "26%", aspectRatio: "1", borderRadius: "50%", overflow: "hidden", border: "3px solid rgba(150,30,30,0.9)", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}>
                       <Image src={`/lib/ng/${t.key}-ankle.webp`} alt="" fill sizes="180px" style={{ objectFit: "cover" }} />
                     </div>
                   )}
@@ -86,7 +103,7 @@ export default function WhyVerny() {
                 같은 사람, 같은 자세, 다른 인상
               </h3>
             </div>
-            <NgOkCompare />
+            <NgOkCompare roles={PAIRS} />
             <dl style={{ margin: "24px 0 0", borderTop: "1px solid var(--line)" }}>
               {COMPARE.map(([k, a, b]) => (
                 <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(56px,90px) 1fr 1fr", gap: 14, padding: "14px 0", borderBottom: "1px solid var(--line)", fontSize: 13.5, lineHeight: 1.6 }}>
