@@ -5,32 +5,18 @@ import Reveal from "./Reveal";
 import { INSTAGRAM_URL, EXT } from "@/data/social";
 
 // 착용 컷 갤러리 — 실제 계정 지표와 혼동되지 않도록 가상 계정·좋아요·댓글은 표시하지 않는다.
+// 앉아서 양말이 보이는 장면·발목 클로즈업만 (서 있는 전신 컷 제외, Lookbook과 중복 없음)
 const PHOTOS: string[] = [
-  "/lib/ig/post1.webp",
-  "/lib/ig/lb2.webp",
-  "/lib/ig/new2.webp",
-  "/lib/ig/a2.webp",
-  "/lib/ig/new4.webp",
-  "/lib/ig/post2.webp",
-  "/lib/ig/new1.webp",
-  "/lib/ig/a3.webp",
-  "/lib/ig/lb3.webp",
-  "/lib/ig/lb1.webp",
-  "/lib/ig/post4.webp",
-  "/lib/ig/lb5.webp",
-  "/lib/ig/a4.webp",
-  "/lib/ig/new9.webp",
   "/lib/ig/a5.webp",
-  "/lib/ig/lb4.webp",
-  "/lib/ig/new5.webp",
-  "/lib/ig/post5.webp",
-  "/lib/ig/new7.webp",
-  "/lib/ig/post8.webp",
   "/lib/ig/lb6.webp",
-  "/lib/ig/a7.webp",
+  "/lib/ig/new1.webp",
+  "/lib/ig/post1.webp",
+  "/lib/ig/lb1.webp",
+  "/lib/ig/new8.webp",
+  "/lib/ig/post6.webp",
+  "/lib/ig/lb2.webp",
+  "/lib/ig/post9.webp",
   "/lib/ig/lb7.webp",
-  "/lib/ig/post11.webp",
-  "/lib/ig/post12.webp",
 ];
 
 export default function InstaFeed() {
@@ -54,7 +40,7 @@ export default function InstaFeed() {
           margin: "0 auto",
         }}
       >
-        {PHOTOS.slice(0, 24).map((src, i) => (
+        {PHOTOS.map((src, i) => (
           <Reveal key={src} delay={(i % 3) * 0.06}>
             <div style={{ position: "relative", aspectRatio: "1/1", background: "var(--paper)", overflow: "hidden", borderRadius: 2 }}>
               <Image src={src} alt="VERNY 정장 양말 착용 컷" fill sizes="(max-width:900px) 50vw, 180px" style={{ objectFit: "cover" }} />

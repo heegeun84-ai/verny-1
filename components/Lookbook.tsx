@@ -28,8 +28,8 @@ export default function Lookbook() {
               <Image
                 src={l.src}
                 alt={l.alt}
-                width={928}
-                height={1152}
+                width={l.w ?? 928}
+                height={l.h ?? 1152}
                 sizes="(max-width:900px) 45vw, 300px"
                 style={{ width: "100%", height: "auto", display: "block" }}
                 className="lb-img"

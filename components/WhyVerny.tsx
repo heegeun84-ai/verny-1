@@ -15,8 +15,8 @@ const TILES: Tile[] = [
 ];
 
 const COMPARE: [string, string, string][] = [
-  ["길이", "복숭아뼈 위에서 끝나 앉으면 맨살 노출", "종아리까지 올라오는 장목 설계"],
-  ["밀착", "오후면 흘러내려 발목에 주름", "립 9:2 조직 · 라이크라 3%로 종일 고정"],
+  ["길이", "기장이 짧아 앉으면 바지 밑단 아래로 맨살 노출", "종아리까지 올라오는 장목 설계"],
+  ["밀착", "시간이 지나면 흘러내려 발목에 주름 · 맨살 노출", "립 9:2 조직 · 라이크라 3%로 종일 고정"],
   ["인상", "캐주얼 · 무심함", "수트와 구두를 잇는 단정한 라인"],
 ];
 
@@ -49,7 +49,7 @@ export default function WhyVerny() {
                 <figure style={{ margin: 0, position: "relative", height: "100%", overflow: "hidden", borderRadius: 2, border: "1px solid var(--line)" }}>
                   <Image
                     src={t.src}
-                    alt={`${t.role} — 짧은 양말로 발목 맨살이 드러난 NG 예시`}
+                    alt={`${t.role} — 양말이 짧거나 흘러내려 발목 맨살이 드러난 NG 예시`}
                     fill
                     sizes={t.cls.includes("ng-w2") ? "(max-width: 700px) 92vw, 720px" : "(max-width: 700px) 46vw, 360px"}
                     style={{ objectFit: "cover", objectPosition: t.pos ?? "50% 50%" }}
@@ -87,7 +87,7 @@ export default function WhyVerny() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(10px,2vw,24px)" }}>
               {[
-                { src: "/lib/ng/lawyer-ankle.webp", tag: "일반 단목 양말", ok: false, alt: "다리를 꼬자 짧은 양말 위로 맨살이 드러난 모습" },
+                { src: "/lib/ng/lawyer-ankle.webp", tag: "짧은 길이 · 흘러내린 양말", ok: false, alt: "양말이 짧거나 흘러내려 다리를 꼬자 맨살이 드러난 모습" },
                 { src: "/lib/foot/sb5-derby-navy.webp", tag: "VERNY 장목 드레스 삭스", ok: true, alt: "다리를 꼬아도 네이비 장목 양말이 종아리까지 덮은 모습" },
               ].map((x) => (
                 <figure key={x.tag} style={{ margin: 0 }}>
