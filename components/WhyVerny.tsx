@@ -3,13 +3,15 @@ import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
 
 // Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → DM·B2B 문의
-const CASES: { key: string; role: string; line: string }[] = [
-  { key: "dealer", role: "수입차 딜러", line: "고객은 계약서보다 먼저, 맞은편에 앉은 당신의 발목을 봅니다." },
-  { key: "tax", role: "회계사 · 세무사", line: "숫자는 완벽한데, 바지 밑단 아래 정강이가 드러나 있다면." },
-  { key: "lawyer", role: "변호사", line: "신뢰를 설득하는 자리에서 디테일 하나가 무게를 덜어냅니다." },
-  { key: "funeral", role: "장례식장 조문", line: "가장 조심스러운 자리, 드러난 맨살은 결례로 비칠 수 있습니다." },
-  { key: "doctor", role: "의사", line: "환자의 눈높이에서 보이는 것은 가운이 아니라 발목입니다." },
-  { key: "executive", role: "임원 · PB", line: "VIP 앞에서 다리를 꼬는 순간, 품격이 그대로 드러납니다." },
+// NG 모자이크 — 구도를 섞는다: 와이드 전경 · 세로 인물 · 발목 접사 · 하체 파노라마 · 텍스트 타일
+type Tile = { key: string; role: string; line: string; src?: string; cls: string; pos?: string; inset?: boolean };
+const TILES: Tile[] = [
+  { key: "dealer", role: "수입차 딜러", line: "고객은 계약서보다 먼저, 맞은편에 앉은 당신의 발목을 봅니다.", src: "/lib/ng/dealer.webp", cls: "ng-w2 ng-h2", inset: true },
+  { key: "doctor", role: "의사", line: "환자의 눈높이에서 보이는 것은 가운이 아니라 발목입니다.", src: "/lib/ng/doctor-portrait.webp", cls: "ng-h2" },
+  { key: "tax", role: "회계사 · 세무사", line: "숫자는 완벽한데, 정강이가 드러나 있다면.", src: "/lib/ng/tax-macro.webp", cls: "" },
+  { key: "executive", role: "임원 · PB", line: "VIP 앞에서 다리를 꼬는 순간, 품격이 그대로 드러납니다.", src: "/lib/ng/executive-wide.webp", cls: "ng-w2", pos: "50% 70%" },
+  { key: "lawyer", role: "변호사", line: "신뢰를 설득하는 자리, 디테일 하나가 무게를 덜어냅니다.", src: "/lib/ng/lawyer-macro.webp", cls: "" },
+  { key: "sales", role: "보험설계사 · 영업직", line: "고객의 거실 소파, 상담 테이블, 계약서 앞. 하루에도 몇 번씩 마주 앉는 사람의 발목은 생각보다 자주 보입니다.", cls: "ng-w2" },
 ];
 
 const COMPARE: [string, string, string][] = [
@@ -39,34 +41,37 @@ export default function WhyVerny() {
           </div>
         </Reveal>
 
-        {/* 2. 공감 — 직군·상황별 NG 6컷 + 발목 확대 */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(320px,100%), 1fr))", gap: "clamp(16px,2.2vw,28px)" }}>
-          {CASES.map((c, i) => (
-            <Reveal key={c.key} delay={(i % 3) * 0.08}>
-              <figure style={{ margin: 0 }}>
-                <div style={{ position: "relative", aspectRatio: "3/2", overflow: "hidden", borderRadius: 2, border: "1px solid var(--line)" }}>
+        {/* 2. 공감 — 직군별 NG, 구도를 섞은 모자이크 */}
+        <div className="ng-bento">
+          {TILES.map((t, i) => (
+            <Reveal key={t.key} delay={(i % 3) * 0.06} className={t.cls} style={{ minHeight: 0 }}>
+              {t.src ? (
+                <figure style={{ margin: 0, position: "relative", height: "100%", overflow: "hidden", borderRadius: 2, border: "1px solid var(--line)" }}>
                   <Image
-                    src={`/lib/ng/${c.key}.webp`}
-                    alt={`${c.role} — 다리를 꼬고 앉았을 때 짧은 양말로 발목이 드러난 NG 예시`}
+                    src={t.src}
+                    alt={`${t.role} — 짧은 양말로 발목 맨살이 드러난 NG 예시`}
                     fill
-                    sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 360px"
-                    style={{ objectFit: "cover" }}
+                    sizes={t.cls.includes("ng-w2") ? "(max-width: 700px) 92vw, 720px" : "(max-width: 700px) 46vw, 360px"}
+                    style={{ objectFit: "cover", objectPosition: t.pos ?? "50% 50%" }}
                   />
-                  <span style={{ position: "absolute", top: 12, left: 12, padding: "4px 10px", fontSize: 11, letterSpacing: "0.16em", fontWeight: 600, color: "#fff", background: "rgba(150,30,30,0.9)", borderRadius: 2 }}>
-                    NG
-                  </span>
-                  {/* 발목 확대 인셋 */}
-                  <div style={{ position: "absolute", top: 10, right: 10, width: "34%", aspectRatio: "1", borderRadius: "50%", overflow: "hidden", border: "3px solid rgba(150,30,30,0.9)", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}>
-                    <Image src={`/lib/ng/${c.key}-ankle.webp`} alt="" fill sizes="140px" style={{ objectFit: "cover" }} />
-                  </div>
+                  <span className="ng-badge">NG</span>
+                  {t.inset && (
+                    <div style={{ position: "absolute", top: 12, right: 12, width: "26%", aspectRatio: "1", borderRadius: "50%", overflow: "hidden", border: "3px solid rgba(150,30,30,0.9)", boxShadow: "0 6px 18px rgba(0,0,0,.35)" }}>
+                      <Image src={`/lib/ng/${t.key}-ankle.webp`} alt="" fill sizes="180px" style={{ objectFit: "cover" }} />
+                    </div>
+                  )}
+                  <figcaption className="ng-cap">
+                    <b>{t.role}</b>
+                    <span>{t.line}</span>
+                  </figcaption>
+                </figure>
+              ) : (
+                <div style={{ height: "100%", boxSizing: "border-box", padding: "clamp(20px,3vw,36px)", background: "var(--navy)", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "center", gap: 12, borderRadius: 2 }}>
+                  <span style={{ alignSelf: "flex-start", padding: "4px 10px", fontSize: 11, letterSpacing: "0.16em", fontWeight: 600, background: "rgba(150,30,30,0.9)", borderRadius: 2 }}>NG</span>
+                  <b className="serif" style={{ fontSize: "clamp(20px,2.4vw,28px)", fontWeight: 500 }}>{t.role}</b>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.75, color: "rgba(255,255,255,.82)" }}>{t.line}</p>
                 </div>
-                <figcaption style={{ padding: "14px 2px 0" }}>
-                  <b style={{ fontSize: 14.5, fontWeight: 600, color: "var(--navy)" }}>
-                    {String(i + 1).padStart(2, "0")} · {c.role}
-                  </b>
-                  <p style={{ margin: "6px 0 0", fontSize: 13.5, lineHeight: 1.65, color: "var(--ink-soft)" }}>“{c.line}”</p>
-                </figcaption>
-              </figure>
+              )}
             </Reveal>
           ))}
         </div>
