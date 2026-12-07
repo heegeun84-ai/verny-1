@@ -36,29 +36,23 @@
 | B2B·답례품 문의 연결 | `components/SelfCheck.tsx` → Instagram DM · `#partnership` (스마트스토어 링크 제거) | `components/Partnership.tsx` 섹션으로 이동 |
 | Why VERNY 카피에 4컬러·기프트 패키지 안내 추가 | `components/WhyVerny.tsx` | D2C→B2B 동선 |
 
-### NG 6컷 파일 매핑
+### NG/OK 6쌍 파일 매핑 (2026-12-07 교체)
 
-원본: 구글 드라이브 `05_마케팅·사진 > 마케팅_캠페인_소재 > 직군상황별_NG_발목노출`
-사이트: `public/lib/ng/{key}.webp` (카드) + `{key}-ankle.webp` (발목 확대 인셋)
+원본: 사용자 제공 ChatGPT 합성 이미지 6장(같은 인물·같은 자세 NG|OK 좌우 비교). 라벨 텍스트를 인페인팅으로 지우고 좌우 분할(각 1122×694).
+사이트: `public/lib/ng/{key}-ng.webp` · `{key}-ok.webp` (비교 슬라이더) + 크롭 파생본. 이전 드라이브 NG 6컷 파생 파일은 삭제.
 
-2026-12-07 개편: 장례식 조문 컷 제외, 보험설계사·영업직 추가(사진 대기 — 현재 텍스트 타일). 구도를 섞은 모자이크(`.ng-bento`, `app/globals.css`)로 교체.
-
-| 타일 | 직군 | 사이트 파일 | 구도 | 원본 |
+| 타일 (`.ng-bento`) | 직군 | NG 타일 파일 | 비교 슬라이더 | 룩북 OK 4:5 |
 |---|---|---|---|---|
-| 와이드 2×2 + 발목 인셋 | 수입차 딜러 | `dealer.webp`, `dealer-ankle.webp` | 전경 | `01_…_수입차딜러` |
-| 세로 1×2 | 의사 | `doctor-portrait.webp` | 인물 세로 크롭 | `05_…_의사` |
-| 1×1 | 회계사 · 세무사 | `tax-macro.webp` | 발목 접사 | `02_…_회계사세무사` |
-| 와이드 2×1 | 임원 · PB | `executive-wide.webp` | 하체 파노라마 | `06_…_임원PB금융` |
-| 1×1 | 변호사 | `lawyer-macro.webp` (+ 비교용 `lawyer-ankle.webp`) | 발목 접사 | `03_…_변호사` |
-| 와이드 2×1 텍스트 | 보험설계사 · 영업직 | — (사진 대기) | — | 드라이브 NG 폴더에 업로드되면 `TILES`의 `sales`에 `src` 추가 |
+| 와이드 2×2 + 발목 인셋 | 수입차 딜러 | `dealer-ng.webp`, `dealer-ankle.webp` | `dealer-ng/ok` | `dealer-ok-45` |
+| 세로 1×2 | 의사 | `doctor-portrait.webp` | `doctor-ng/ok` | `doctor-ok-45` |
+| 1×1 발목 접사 | 회계사 · 세무사 | `tax-macro.webp` | `tax-ng/ok` | `tax-ok-45` |
+| 와이드 2×1 하체 | 임원 · PB | `executive-wide.webp` | `executive-ng/ok` | `executive-ok-45` |
+| 1×1 발목 접사 | 변호사 | `lawyer-macro.webp` | `lawyer-ng/ok` | `lawyer-ok-45` |
+| 와이드 2×1 전경 | 보험설계사 · 영업직 | `sales-ng.webp` (`sales-ankle.webp` 예비) | `sales-ng/ok` | `sales-ok-45` |
 
----|---|---|---|
-| 01 | 수입차 딜러 | `01_직군별_NG_수입차딜러_발목노출.jpg` | `dealer` |
-| 02 | 회계사 · 세무사 | `02_직군별_NG_회계사세무사_발목노출.jpg` | `tax` |
-| 03 | 변호사 | `03_직군별_NG_변호사_발목노출.jpg` | `lawyer` |
-| 04 | 장례식장 조문 | `04_상황별_NG_장례식조문_발목노출.jpg` | `funeral` |
-| 05 | 의사 | `05_직군별_NG_의사_발목노출.jpg` | `doctor` |
-| 06 | 임원 · PB | `06_직군별_NG_임원PB금융_발목노출.jpg` | `executive` |
+- "같은 사람, 같은 자세, 다른 인상" 비교는 `components/NgOkCompare.tsx`(직군 탭 + 드래그/레인지 슬라이더)로 교체.
+- 룩북 `LOOKBOOK`은 OK 6컷을 열마다 2장씩 분산 배치(CSS columns), 오래된 4컷(sa4·post5·new9·a2) 제외 → 18컷.
+- 표시광고 리스크: AI 연출 이미지이므로 슬라이더 하단에 "연출 이미지" 표기. 실촬영 확보 시 교체(`docs/PHOTO_BRIEF.md`).
 
 ---
 

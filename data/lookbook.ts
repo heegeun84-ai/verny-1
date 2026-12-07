@@ -16,23 +16,26 @@ export interface LookItem {
 // Lookbook — "앉는 순간" 중심 큐레이션 (2026-12-07). 서 있는 전신 수트 컷은 제외하고,
 // 다리를 꼬거나 앉아 양말이 드러나는 장면만 쓴다. 신규 실사형 컷이 나오면 앞쪽부터 교체.
 const SQ = { w: 1024, h: 1024 };
+const OK = { w: 555, h: 694 }; // 직군별 OK 컷(NG 대비 짝)
 export const LOOKBOOK: LookItem[] = [
+  { src: "/lib/ng/dealer-ok-45.webp", alt: "수입차 쇼룸 상담석, 다리 꼬고 — 블랙", color: "black", ...OK },
   { src: "/lib/foot/sb5-derby-navy.webp", alt: "스툴에 다리 꼬고 — 네이비", color: "navy" },
   { src: "/lib/lookbook/ss8-cafe-reading.webp", alt: "카페 테라스, 다리 꼬고 신문", color: "navy" },
+  { src: "/lib/ng/executive-ok-45.webp", alt: "VIP 라운지, 임원 — 네이비", color: "navy", ...OK },
   { src: "/lib/ig/new5.webp", alt: "라운지 암체어, 블랙", color: "black", ...SQ },
   { src: "/lib/foot/fd7.webp", alt: "우드 체어, 스웨이드 로퍼 + 네이비", color: "navy" },
+  { src: "/lib/ng/sales-ok-45.webp", alt: "고객 상담 중, 태블릿 — 네이비", color: "navy", ...OK },
   { src: "/lib/ig/post12.webp", alt: "호텔 라운지 소파", color: "navy", ...SQ },
   { src: "/lib/lookbook/lk7.webp", alt: "벤치에 앉아, 네이비 블레이저", color: "navy" },
+  { src: "/lib/ng/lawyer-ok-45.webp", alt: "법무법인 서재, 가죽 체어", color: "navy", ...OK },
   { src: "/lib/ig/lb4.webp", alt: "체스터필드 소파, 탠 구두", color: "navy", ...SQ },
   { src: "/lib/foot/fd3.webp", alt: "가죽 암체어, 탠 더비 + 차콜", color: "charcoal" },
+  { src: "/lib/ng/tax-ok-45.webp", alt: "회계 상담실, 다리 꼬고", color: "navy", ...OK },
   { src: "/lib/ig/post2.webp", alt: "골목 계단에 걸터앉아", color: "charcoal", ...SQ },
-  { src: "/lib/lookbook/sa4-latino-beige.webp", alt: "광장 계단, 베이지 세미정장", color: "black" },
   { src: "/lib/ig/a4.webp", alt: "공원 벤치, 다리 꼬고", color: "black", ...SQ },
+  { src: "/lib/ng/doctor-ok-45.webp", alt: "진료실, 가운 아래 장목", color: "navy", ...OK },
   { src: "/lib/foot/fd1.webp", alt: "마루에 앉아, 태슬로퍼 + 네이비", color: "navy" },
-  { src: "/lib/ig/post5.webp", alt: "공원 벤치, 브라운 구두", color: "charcoal", ...SQ },
   { src: "/lib/foot/sd1-loafer-navy.webp", alt: "다리 꼰 측면, 로퍼 + 네이비", color: "navy" },
-  { src: "/lib/ig/new9.webp", alt: "강변 벤치, 차콜 코트", color: "black", ...SQ },
-  { src: "/lib/ig/a2.webp", alt: "카페 창가, 커피 한 잔", color: "black", ...SQ },
 ];
 
 // Foot / shoe detail — various shoes and angles.

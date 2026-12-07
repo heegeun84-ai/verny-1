@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
+import NgOkCompare from "./NgOkCompare";
 
 // Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → DM·B2B 문의
 // NG 모자이크 — 구도를 섞는다: 와이드 전경 · 세로 인물 · 발목 접사 · 하체 파노라마 · 텍스트 타일
 type Tile = { key: string; role: string; line: string; src?: string; cls: string; pos?: string; inset?: boolean };
 const TILES: Tile[] = [
-  { key: "dealer", role: "수입차 딜러", line: "고객은 계약서보다 먼저, 맞은편에 앉은 당신의 발목을 봅니다.", src: "/lib/ng/dealer.webp", cls: "ng-w2 ng-h2", inset: true },
+  { key: "dealer", role: "수입차 딜러", line: "고객은 계약서보다 먼저, 맞은편에 앉은 당신의 발목을 봅니다.", src: "/lib/ng/dealer-ng.webp", cls: "ng-w2 ng-h2", inset: true },
   { key: "doctor", role: "의사", line: "환자의 눈높이에서 보이는 것은 가운이 아니라 발목입니다.", src: "/lib/ng/doctor-portrait.webp", cls: "ng-h2" },
   { key: "tax", role: "회계사 · 세무사", line: "숫자는 완벽한데, 정강이가 드러나 있다면.", src: "/lib/ng/tax-macro.webp", cls: "" },
-  { key: "executive", role: "임원 · PB", line: "VIP 앞에서 다리를 꼬는 순간, 품격이 그대로 드러납니다.", src: "/lib/ng/executive-wide.webp", cls: "ng-w2", pos: "50% 70%" },
+  { key: "executive", role: "임원 · PB", line: "VIP 앞에서 다리를 꼬는 순간, 품격이 그대로 드러납니다.", src: "/lib/ng/executive-wide.webp", cls: "ng-w2", pos: "50% 60%" },
   { key: "lawyer", role: "변호사", line: "신뢰를 설득하는 자리, 디테일 하나가 무게를 덜어냅니다.", src: "/lib/ng/lawyer-macro.webp", cls: "" },
-  { key: "sales", role: "보험설계사 · 영업직", line: "고객의 거실 소파, 상담 테이블, 계약서 앞. 하루에도 몇 번씩 마주 앉는 사람의 발목은 생각보다 자주 보입니다.", cls: "ng-w2" },
+  { key: "sales", role: "보험설계사 · 영업직", line: "고객의 거실 소파, 상담 테이블, 계약서 앞. 하루에도 몇 번씩 마주 앉는 사람의 발목은 생각보다 자주 보입니다.", src: "/lib/ng/sales-ng.webp", cls: "ng-w2", pos: "50% 60%" },
 ];
 
 const COMPARE: [string, string, string][] = [
@@ -82,24 +83,10 @@ export default function WhyVerny() {
             <div style={{ textAlign: "center", marginBottom: 28 }}>
               <span className="eyebrow">The Difference</span>
               <h3 className="serif" style={{ fontSize: "clamp(22px,2.8vw,32px)", fontWeight: 500, color: "var(--navy)", marginTop: 8 }}>
-                같은 자세, 다른 인상
+                같은 사람, 같은 자세, 다른 인상
               </h3>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(10px,2vw,24px)" }}>
-              {[
-                { src: "/lib/ng/lawyer-ankle.webp", tag: "짧은 길이 · 흘러내린 양말", ok: false, alt: "양말이 짧거나 흘러내려 다리를 꼬자 맨살이 드러난 모습" },
-                { src: "/lib/foot/sb5-derby-navy.webp", tag: "VERNY 장목 드레스 삭스", ok: true, alt: "다리를 꼬아도 네이비 장목 양말이 종아리까지 덮은 모습" },
-              ].map((x) => (
-                <figure key={x.tag} style={{ margin: 0 }}>
-                  <div style={{ position: "relative", aspectRatio: "1", overflow: "hidden", borderRadius: 2, border: `2px solid ${x.ok ? "var(--gold)" : "rgba(150,30,30,0.7)"}` }}>
-                    <Image src={x.src} alt={x.alt} fill sizes="(max-width: 900px) 46vw, 540px" style={{ objectFit: "cover" }} />
-                    <span style={{ position: "absolute", left: 8, bottom: 8, right: 8, width: "fit-content", padding: "5px 10px", fontSize: "clamp(10.5px,1.4vw,12px)", fontWeight: 600, letterSpacing: "0.06em", color: "#fff", background: x.ok ? "rgba(20,32,60,0.88)" : "rgba(150,30,30,0.9)", borderRadius: 2 }}>
-                      {x.ok ? "OK · " : "NG · "}{x.tag}
-                    </span>
-                  </div>
-                </figure>
-              ))}
-            </div>
+            <NgOkCompare />
             <dl style={{ margin: "24px 0 0", borderTop: "1px solid var(--line)" }}>
               {COMPARE.map(([k, a, b]) => (
                 <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(56px,90px) 1fr 1fr", gap: 14, padding: "14px 0", borderBottom: "1px solid var(--line)", fontSize: 13.5, lineHeight: 1.6 }}>
