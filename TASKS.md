@@ -36,24 +36,10 @@
 | B2B·답례품 문의 연결 | `components/SelfCheck.tsx` → Instagram DM · `#partnership` (스마트스토어 링크 제거) | `components/Partnership.tsx` 섹션으로 이동 |
 | Why VERNY 카피에 4컬러·기프트 패키지 안내 추가 | `components/WhyVerny.tsx` | D2C→B2B 동선 |
 
-### NG/OK 6쌍 파일 매핑 (2026-12-07 교체)
+### Why VERNY 이미지 (2026-12-08 개편)
 
-원본: 사용자 제공 ChatGPT 합성 이미지 6장(같은 인물·같은 자세 NG|OK 좌우 비교). 라벨 텍스트를 인페인팅으로 지우고 좌우 분할(각 1122×694).
-사이트: `public/lib/ng/{key}-ng.webp` · `{key}-ok.webp` (비교 슬라이더) + 크롭 파생본. 이전 드라이브 NG 6컷 파생 파일은 삭제.
-
-| 타일 (`.ng-bento`) | 직군 | NG 타일 파일 | 비교 슬라이더 | 룩북 OK 4:5 |
-|---|---|---|---|---|
-| 와이드 2×2 + 발목 인셋 | 수입차 딜러 | `dealer-ng.webp`, `dealer-ankle.webp` | `dealer-ng/ok` | `dealer-ok-45` |
-| 세로 1×2 | 의사 | `doctor-portrait.webp` | `doctor-ng/ok` | `doctor-ok-45` |
-| 1×1 발목 접사 | 회계사 · 세무사 | `tax-macro.webp` | `tax-ng/ok` | `tax-ok-45` |
-| 와이드 2×1 하체 | 임원 · PB | `executive-wide.webp` | `executive-ng/ok` | `executive-ok-45` |
-| 1×1 발목 접사 | 변호사 | `lawyer-macro.webp` | `lawyer-ng/ok` | `lawyer-ok-45` |
-| 와이드 2×1 전경 | 보험설계사 · 영업직 | `sales-ng.webp` (`sales-ankle.webp` 예비) | `sales-ng/ok` | `sales-ok-45` |
-
-- "같은 사람, 같은 자세, 다른 인상" 비교는 `components/NgOkCompare.tsx`(직군 탭 + 드래그/레인지 슬라이더)로 교체.
-- 룩북 `LOOKBOOK`은 OK 6컷을 열마다 2장씩 분산 배치(CSS columns), 오래된 4컷(sa4·post5·new9·a2) 제외 → 18컷.
-- 표시광고 리스크: AI 연출 이미지이므로 슬라이더 하단에 "연출 이미지" 표기. 실촬영 확보 시 교체(`docs/PHOTO_BRIEF.md`).
-- **혼주석 NG/OK (이미지 대기)** — 코드 자리 완료. `public/lib/ng/wedding-{ng,ok,ankle}.webp`가 생기면 모자이크 전폭 타일·비교 탭 자동 노출. 프롬프트·변환 절차: `docs/PHOTO_BRIEF.md` 하단, `scripts/ng-pair.py`.
+- 직군별 NG 모자이크 · 직군 탭 비교 슬라이더 · 한국인 NG/OK 6쌍 · 룩북 OK 6컷 **삭제** (사용자: "조잡·싼마이").
+- [ ] **외국인 모델 전후 한 쌍 (이미지 대기)** — `public/lib/why/before.webp` · `after.webp` 넣으면 "같은 자세, 다른 인상" 아래 2단으로 자동 노출. 프롬프트: `docs/PHOTO_BRIEF.md` 하단.
 
 ---
 
