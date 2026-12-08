@@ -5,11 +5,11 @@ import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
 
 // Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → DM·B2B 문의
-// 전후 한 쌍(외국인 모델, 룩북과 같은 톤) — public/lib/why/{before,after}.webp 가 있을 때만 노출
+// 전후 한 쌍(외국인 모델, 룩북과 같은 톤) — public/lib/why/cafe-{before,after}.webp 가 있을 때만 노출
 const has = (src: string) => existsSync(join(process.cwd(), "public", src));
 const PAIR = [
-  { src: "/lib/why/before.webp", tag: "Before", label: "23~25cm 일반 양말 · 흘러내려 드러난 정강이", alt: "다리를 꼬고 앉자 짧은 양말이 흘러내려 바지 밑단 아래로 정강이 맨살이 드러난 모습" },
-  { src: "/lib/why/after.webp", tag: "After", label: "VERNY 장목 드레스 삭스 · 맨살 노출 없음", alt: "같은 자세에서 VERNY 장목 양말이 종아리까지 덮어 맨살이 보이지 않는 모습" },
+  { src: "/lib/why/cafe-before.webp", tag: "Before", label: "23~25cm 일반 양말 · 흘러내려 드러난 정강이", alt: "다리를 꼬고 앉자 짧은 양말이 흘러내려 바지 밑단 아래로 정강이 맨살이 드러난 모습" },
+  { src: "/lib/why/cafe-after.webp", tag: "After", label: "VERNY 장목 드레스 삭스 · 맨살 노출 없음", alt: "같은 자세에서 VERNY 장목 양말이 종아리까지 덮어 맨살이 보이지 않는 모습" },
 ];
 const SHOW_PAIR = PAIR.every((x) => has(x.src));
 

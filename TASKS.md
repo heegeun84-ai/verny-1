@@ -39,7 +39,7 @@
 ### Why VERNY 이미지 (2026-12-08 개편)
 
 - 직군별 NG 모자이크 · 직군 탭 비교 슬라이더 · 한국인 NG/OK 6쌍 · 룩북 OK 6컷 **삭제** (사용자: "조잡·싼마이").
-- [ ] **외국인 모델 전후 한 쌍 (이미지 대기)** — `public/lib/why/before.webp` · `after.webp` 넣으면 "같은 자세, 다른 인상" 아래 2단으로 자동 노출. 프롬프트: `docs/PHOTO_BRIEF.md` 하단.
+- [x] **외국인 모델 전후 한 쌍 (2026-12-08 반영)** — `public/lib/why/cafe-before.webp` · `cafe-after.webp`. 파일 교체 시 "같은 자세, 다른 인상" 아래 2단으로 자동 노출. 프롬프트: `docs/PHOTO_BRIEF.md` 하단.
 
 ---
 
