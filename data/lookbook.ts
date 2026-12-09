@@ -31,24 +31,24 @@ export const LOOKBOOK: LookItem[] = [
   { src: "/lib/foot/sd1-loafer-brown.webp", alt: "다리 꼰 측면, 스웨이드 로퍼 + 브라운", color: "brown" },
 ];
 
-// Foot / shoe detail — various shoes and angles.
-export const FOOT: LookItem[] = [
-  { src: "/lib/foot/sb5-derby-navy.webp", alt: "더비 + 네이비 삭스, 스툴", color: "navy" },
-  { src: "/lib/foot/fd7-brown.webp", alt: "스웨이드 로퍼 + 브라운, 체어", color: "brown" },
-  { src: "/lib/foot/fd3.webp", alt: "탠 더비 + 차콜, 3/4", color: "charcoal" },
-  { src: "/lib/foot/fd1.webp", alt: "스웨이드 태슬로퍼 + 네이비", color: "navy" },
-  { src: "/lib/foot/sd1-loafer-brown.webp", alt: "스웨이드 로퍼 + 브라운 삭스, 측면", color: "brown" },
-  { src: "/lib/foot/sb4-brogue-navy.webp", alt: "브로그 + 네이비 삭스, 매크로", color: "navy" },
-  { src: "/lib/foot/fd4-brown.webp", alt: "몽크스트랩 + 브라운, 9×2 립 매크로", color: "brown" },
-  { src: "/lib/foot/sb3-monk-charcoal.webp", alt: "더블몽크 + 차콜 삭스, 3/4", color: "charcoal" },
-  { src: "/lib/foot/sd2-front-derby.webp", alt: "더비 + 네이비 삭스, 정면", color: "navy" },
-  { src: "/lib/foot/fd5.webp", alt: "페니로퍼 + 차콜, 오버헤드", color: "charcoal" },
-  { src: "/lib/foot/fd6.webp", alt: "더블몽크 + 블랙, 측면", color: "black" },
-  { src: "/lib/foot/fd2.webp", alt: "홀컷 옥스포드 + 블랙", color: "black" },
-  { src: "/lib/foot/sb2-topdown-black.webp", alt: "블랙 옥스포드 + 블랙 삭스, 오버헤드", color: "black" },
-  { src: "/lib/foot/sd3-back-heel.webp", alt: "옥스포드 + 블랙 삭스, 뒷굽", color: "black" },
-  { src: "/lib/foot/fd8.webp", alt: "브로그 + 차콜, 보행", color: "charcoal" },
-  { src: "/lib/foot/sb6-motion-black.webp", alt: "더비 + 블랙 삭스, 보행", color: "black" },
+// Details — 컬러별 2구도 (Close: 립·발목 디테일 / Styled: 구두와 함께 본 전체). 룩북·인스타 피드와 사진이 겹치지 않게 유지.
+export const DETAIL: { color: Sock; name: string; ko: string; hex: string; shots: [LookItem, LookItem] }[] = [
+  { color: "navy", name: "Dark Navy", ko: "다크 네이비", hex: "#1f2a44", shots: [
+    { src: "/lib/foot/sb4-brogue-navy.webp", alt: "다크 네이비 9×2 립, 탠 브로그 — 클로즈업", color: "navy" },
+    { src: "/lib/ig/lb6.webp", alt: "다크 네이비, 핀스트라이프 트라우저와 탠 더비 — 앉은 자세", color: "navy" },
+  ] },
+  { color: "charcoal", name: "Charcoal", ko: "차콜", hex: "#4a4b4f", shots: [
+    { src: "/lib/foot/fd8.webp", alt: "차콜, 플란넬 트라우저와 브라운 브로그 — 측면", color: "charcoal" },
+    { src: "/lib/foot/fd5.webp", alt: "차콜, 페니 로퍼 — 정면", color: "charcoal" },
+  ] },
+  { color: "black", name: "Black", ko: "블랙", hex: "#16171a", shots: [
+    { src: "/lib/foot/fd2.webp", alt: "블랙, 홀컷 옥스포드 — 측면", color: "black" },
+    { src: "/lib/foot/sb2-topdown-black.webp", alt: "블랙, 캡토 옥스포드 — 정면", color: "black" },
+  ] },
+  { color: "brown", name: "Brown", ko: "브라운", hex: "#5a3a24", shots: [
+    { src: "/lib/foot/fd4-brown.webp", alt: "브라운 9×2 립, 탠 몽크스트랩 — 클로즈업", color: "brown" },
+    { src: "/lib/foot/sd2-front-brown.webp", alt: "브라운, 그레이 트라우저와 브라운 더비 — 정면", color: "brown" },
+  ] },
 ];
 
 // Product cuts — cool shell-white, no label.

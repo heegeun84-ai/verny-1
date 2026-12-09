@@ -9,14 +9,12 @@ import { INSTAGRAM_URL, EXT } from "@/data/social";
 // 제외: ig/post6 · ig/post9 — 바지단이 무릎까지 말려 양말이 타이즈처럼 보임 (2026-12-07 사용자 지적)
 const PHOTOS: string[] = [
   "/lib/ig/a5.webp",
-  "/lib/ig/lb6.webp",
+  "/lib/ig/lb3.webp",
   "/lib/ig/new1.webp",
   "/lib/ig/post1.webp",
   "/lib/ig/lb1.webp",
   "/lib/ig/new8.webp",
-  "/lib/foot/sb4-brogue-navy.webp",
   "/lib/ig/lb2.webp",
-  "/lib/foot/fd4-brown.webp",
   "/lib/ig/lb7.webp",
 ];
 
@@ -35,7 +33,7 @@ export default function InstaFeed() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(min(160px, 100%), 1fr))",
+          gridTemplateColumns: "repeat(var(--feed-cols, 4), 1fr)",
           gap: 12,
           maxWidth: 1040,
           margin: "0 auto",
