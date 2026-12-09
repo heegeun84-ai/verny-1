@@ -12,6 +12,7 @@ const SCENES: Scene[] = [
   { key: "cafe", label: "카페 테라스", caption: "카페 테라스에서 다리를 꼬고 앉은 남성" },
   { key: "wedding", label: "혼주석", caption: "예식장 혼주석에 앉은 아버지" },
   { key: "sales", label: "고객 상담", caption: "상담실에서 고객과 마주 앉은 세일즈맨" },
+  { key: "stage", label: "강연 · 패널", caption: "세미나 무대 스툴에 앉아 발표하는 연사" },
 ]
   .map((x) => ({ ...x, before: `/lib/why/${x.key}-before.webp`, after: `/lib/why/${x.key}-after.webp` }))
   .filter((x) => has(x.before) && has(x.after));
