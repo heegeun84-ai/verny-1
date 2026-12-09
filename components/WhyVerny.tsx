@@ -3,15 +3,18 @@ import { join } from "node:path";
 import Image from "next/image";
 import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
+import BeforeAfter, { type Scene } from "./BeforeAfter";
 
 // Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → DM·B2B 문의
-// 전후 한 쌍(외국인 모델, 룩북과 같은 톤) — public/lib/why/cafe-{before,after}.webp 가 있을 때만 노출
+// 전후 비교 장면 — public/lib/why/{key}-before.webp · {key}-after.webp 가 둘 다 있는 장면만 노출 (룩북과 같은 톤의 실사형)
 const has = (src: string) => existsSync(join(process.cwd(), "public", src));
-const PAIR = [
-  { src: "/lib/why/cafe-before.webp", tag: "Before", label: "23~25cm 일반 양말 · 흘러내려 드러난 정강이", alt: "다리를 꼬고 앉자 짧은 양말이 흘러내려 바지 밑단 아래로 정강이 맨살이 드러난 모습" },
-  { src: "/lib/why/cafe-after.webp", tag: "After", label: "VERNY 장목 드레스 삭스 · 맨살 노출 없음", alt: "같은 자세에서 VERNY 장목 양말이 종아리까지 덮어 맨살이 보이지 않는 모습" },
-];
-const SHOW_PAIR = PAIR.every((x) => has(x.src));
+const SCENES: Scene[] = [
+  { key: "cafe", label: "카페 테라스", caption: "카페 테라스에서 다리를 꼬고 앉은 남성" },
+  { key: "wedding", label: "혼주석", caption: "예식장 혼주석에 앉은 아버지" },
+  { key: "sales", label: "고객 상담", caption: "상담실에서 고객과 마주 앉은 세일즈맨" },
+]
+  .map((x) => ({ ...x, before: `/lib/why/${x.key}-before.webp`, after: `/lib/why/${x.key}-after.webp` }))
+  .filter((x) => has(x.before) && has(x.after));
 
 const COMPARE: [string, string, string][] = [
   ["길이", "23~25cm — 앉으면 바지 밑단 아래로 맨살 노출", "27cm 장목 — 종아리까지 덮는 설계"],
@@ -49,21 +52,7 @@ export default function WhyVerny() {
                 같은 자세, 다른 인상
               </h3>
             </div>
-            {SHOW_PAIR && (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(8px,1.6vw,20px)", marginBottom: 8 }}>
-                {PAIR.map((x) => (
-                  <figure key={x.tag} style={{ margin: 0 }}>
-                    <div style={{ position: "relative", aspectRatio: "4 / 5", overflow: "hidden", background: "var(--paper-2)" }}>
-                      <Image src={x.src} alt={x.alt} fill sizes="(max-width: 900px) 48vw, 540px" style={{ objectFit: "cover" }} />
-                    </div>
-                    <figcaption style={{ paddingTop: 14, display: "flex", flexDirection: "column", gap: 4 }}>
-                      <span className="serif" style={{ fontSize: "clamp(18px,2vw,24px)", fontStyle: "italic", color: x.tag === "After" ? "var(--navy)" : "var(--ink-soft)" }}>{x.tag}</span>
-                      <span style={{ fontSize: "clamp(11.5px,1.3vw,13px)", letterSpacing: "0.02em", color: "var(--ink-soft)" }}>{x.label}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
+            {SCENES.length > 0 && <BeforeAfter scenes={SCENES} />}
             <dl style={{ margin: "24px 0 0", borderTop: "1px solid var(--line)" }}>
               {COMPARE.map(([k, a, b]) => (
                 <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(56px,90px) 1fr 1fr", gap: 14, padding: "14px 0", borderBottom: "1px solid var(--line)", fontSize: 13.5, lineHeight: 1.6 }}>
