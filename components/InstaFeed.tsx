@@ -16,7 +16,7 @@ const PHOTOS: string[] = [
   "/lib/ig/new8.webp",
   "/lib/foot/sb4-brogue-navy.webp",
   "/lib/ig/lb2.webp",
-  "/lib/foot/fd4.webp",
+  "/lib/foot/fd4-brown.webp",
   "/lib/ig/lb7.webp",
 ];
 
