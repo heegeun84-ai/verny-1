@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 
 const COLORS: { key: Sock; label: string; dot: string; img: string }[] = [
   { key: "navy", label: "Dark Navy", dot: "#22304f", img: "/lib/socks/u-navy.webp" },
-  { key: "charcoal", label: "Charcoal", dot: "#484b50", img: "/lib/socks/u-charcoal2.webp" },
+  { key: "charcoal", label: "Charcoal", dot: "#2c2d30", img: "/lib/socks/u-charcoal2.webp" },
   { key: "black", label: "Black", dot: "#1c1c1e", img: "/lib/socks/u-black.webp" },
   { key: "brown", label: "Brown", dot: "#4a302c", img: "/lib/socks/u-brown.webp" },
 ];

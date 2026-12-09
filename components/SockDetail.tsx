@@ -22,7 +22,7 @@ const COLORS = [
   {
     no: "02",
     label: "Charcoal",
-    dot: "#484b50",
+    dot: "#2c2d30",
     img: "/lib/socks/u-charcoal2.webp",
     note: "그레이·브라운 슈트와 자연스럽게.",
     pantone: "Cool Gray 11C",
