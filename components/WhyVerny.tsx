@@ -13,6 +13,7 @@ const SCENES: Scene[] = [
   { key: "wedding", label: "혼주석", caption: "예식장 혼주석에 앉은 아버지" },
   { key: "sales", label: "고객 상담", caption: "상담실에서 고객과 마주 앉은 세일즈맨" },
   { key: "stage", label: "강연 · 패널", caption: "세미나 무대 스툴에 앉아 발표하는 연사" },
+  { key: "youtube", label: "인터뷰 촬영", caption: "유튜브 인터뷰 스튜디오에서 다리를 꼬고 대화하는 출연자" },
 ]
   .map((x) => ({ ...x, before: `/lib/why/${x.key}-before.webp`, after: `/lib/why/${x.key}-after.webp` }))
   .filter((x) => has(x.before) && has(x.after));
