@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond } from "next/font/google";
 import Tracker from "@/components/Tracker";
 import SmoothScroll from "@/components/fx/SmoothScroll";
@@ -22,8 +22,12 @@ const TITLE = "VERNY — Trust Begins at the Detail";
 const DESC =
   "국내 생산 프리미엄 비즈니스 양말 VERNY. 블랙·다크네이비·차콜·브라운 4색, 기프트 세트·전용 쇼핑백. 기업 선물·답례품, 편집샵·복지몰·폐쇄몰 입점 문의. ㈜베러스.";
 
+export const viewport: Viewport = { themeColor: "#161f32" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "VERNY",
+  appleWebApp: { capable: true, title: "VERNY", statusBarStyle: "default" },
   title: { default: TITLE, template: "%s — VERNY" },
   description: DESC,
   keywords: ["VERNY", "베르니", "베르니 양말", "신사 양말", "정장 양말", "비즈니스 양말", "양말 선물세트", "답례품", "기업 선물", "베러스", "BETTERUS"],
