@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Reveal from "./Reveal";
+import DetailZoom from "./DetailZoom";
 
 // 네 색상 공통 구조 — 양말마다 동일하게 표기
 const FEATS: [string, string][] = [
@@ -16,6 +17,7 @@ const COLORS = [
     label: "Dark Navy",
     dot: "#22304f",
     img: "/lib/socks/u-navy.webp",
+    detail: "/lib/socks/u-navy-detail.webp",
     note: "어떤 슈트에도 어울리는 기본.",
     pantone: "Cool Gray 11C",
   },
@@ -24,6 +26,7 @@ const COLORS = [
     label: "Charcoal",
     dot: "#2c2d30",
     img: "/lib/socks/u-charcoal2.webp",
+    detail: "/lib/socks/u-charcoal-detail.webp",
     note: "그레이·브라운 슈트와 자연스럽게.",
     pantone: "Cool Gray 11C",
   },
@@ -32,6 +35,7 @@ const COLORS = [
     label: "Black",
     dot: "#1c1c1e",
     img: "/lib/socks/u-black.webp",
+    detail: "/lib/socks/u-black-detail.webp",
     note: "가장 격식 있는 자리, 포멀웨어에.",
     pantone: "2336C",
   },
@@ -40,6 +44,7 @@ const COLORS = [
     label: "Brown",
     dot: "#4a302c",
     img: "/lib/socks/u-brown.webp",
+    detail: "/lib/socks/u-brown-detail.webp",
     note: "네이비·브라운 슈트와 재킷에 깊이를 더하는 컬러.",
     pantone: null,
   },
@@ -70,9 +75,14 @@ export default function SockDetail() {
           {COLORS.map((c, i) => (
             <Reveal key={c.label} delay={0.05}>
               <div className={`sock-row grid-2${i % 2 === 1 ? " rev" : ""}`} style={{ gap: "clamp(28px,5vw,72px)", alignItems: "center" }}>
-                <div className="sock-img" style={{ position: "relative", aspectRatio: "4/5", background: "#ffffff", border: "1px solid var(--line)", borderRadius: 2, overflow: "hidden" }}>
+                <DetailZoom
+                  detail={c.detail}
+                  label={c.label}
+                  className="sock-img"
+                  style={{ aspectRatio: "4/5", background: "#ffffff", border: "1px solid var(--line)", borderRadius: 2, overflow: "hidden" }}
+                >
                   <Image src={c.img} alt={c.label} fill sizes="(max-width: 900px) 90vw, 45vw" style={{ objectFit: "cover" }} />
-                </div>
+                </DetailZoom>
 
                 <div>
                   <span className="serif" style={{ fontSize: 13, letterSpacing: "0.24em", color: "var(--gold)" }}>{c.no}</span>

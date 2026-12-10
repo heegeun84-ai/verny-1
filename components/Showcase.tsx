@@ -4,12 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import { type Sock } from "@/data/lookbook";
 import Reveal from "./Reveal";
+import DetailZoom from "./DetailZoom";
 
-const COLORS: { key: Sock; label: string; dot: string; img: string }[] = [
-  { key: "navy", label: "Dark Navy", dot: "#22304f", img: "/lib/socks/u-navy.webp" },
-  { key: "charcoal", label: "Charcoal", dot: "#2c2d30", img: "/lib/socks/u-charcoal2.webp" },
-  { key: "black", label: "Black", dot: "#1c1c1e", img: "/lib/socks/u-black.webp" },
-  { key: "brown", label: "Brown", dot: "#4a302c", img: "/lib/socks/u-brown.webp" },
+const COLORS: { key: Sock; label: string; dot: string; img: string; detail: string }[] = [
+  { key: "navy", label: "Dark Navy", dot: "#22304f", img: "/lib/socks/u-navy.webp", detail: "/lib/socks/u-navy-detail.webp" },
+  { key: "charcoal", label: "Charcoal", dot: "#2c2d30", img: "/lib/socks/u-charcoal2.webp", detail: "/lib/socks/u-charcoal-detail.webp" },
+  { key: "black", label: "Black", dot: "#1c1c1e", img: "/lib/socks/u-black.webp", detail: "/lib/socks/u-black-detail.webp" },
+  { key: "brown", label: "Brown", dot: "#4a302c", img: "/lib/socks/u-brown.webp", detail: "/lib/socks/u-brown-detail.webp" },
 ];
 
 export default function Showcase() {
@@ -20,7 +21,11 @@ export default function Showcase() {
     <section id="product" className="section" style={{ background: "var(--paper)" }}>
       <div className="grid-2" style={{ gap: "clamp(32px,5vw,90px)", alignItems: "center", maxWidth: 1120, margin: "0 auto" }}>
         <Reveal>
-          <div style={{ position: "relative", aspectRatio: "4/5", background: "#ffffff", border: "1px solid var(--line)", borderRadius: 2, overflow: "hidden" }}>
+          <DetailZoom
+            detail={active.detail}
+            label={active.label}
+            style={{ aspectRatio: "4/5", background: "#ffffff", border: "1px solid var(--line)", borderRadius: 2, overflow: "hidden" }}
+          >
             <Image
               key={active.img}
               src={active.img}
@@ -29,7 +34,7 @@ export default function Showcase() {
               sizes="(max-width: 900px) 90vw, 45vw"
               style={{ objectFit: "cover", animation: "fade .5s ease" }}
             />
-          </div>
+          </DetailZoom>
         </Reveal>
 
         <Reveal delay={0.1}>
