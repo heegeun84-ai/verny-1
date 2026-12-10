@@ -124,7 +124,8 @@ export default function DetailZoom({
                   alt={`${label} — ${CAPTION}`}
                   width={1638}
                   height={2048}
-                  sizes="90vw"
+                  sizes="(max-width: 900px) 92vw, 740px"
+                  quality={90}
                   priority={false}
                   style={{
                     display: "block",
