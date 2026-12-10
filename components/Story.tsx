@@ -1,8 +1,7 @@
 "use client";
 
-import { STUDIO } from "@/data/lookbook";
 import Reveal from "./Reveal";
-import ParallaxImage from "./fx/ParallaxImage";
+import GiftSetCarousel from "./GiftSetCarousel";
 
 const SPECS = ["Cotton 80 · Polyester 14 · Lycra 3 · Nylon 3", "Free 250–280 mm", "3 pairs · Gift box", "Made in Korea"];
 
@@ -15,7 +14,7 @@ export default function Story() {
     >
       <div className="grid-2" style={{ gap: "clamp(40px,6vw,110px)", alignItems: "center", maxWidth: 1180, margin: "0 auto" }}>
         <Reveal>
-          <ParallaxImage src={STUDIO.cool.src} alt={STUDIO.cool.alt} sizes="(max-width: 900px) 90vw, 48vw" />
+          <GiftSetCarousel />
         </Reveal>
 
         <Reveal delay={0.1}>

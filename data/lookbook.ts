@@ -59,9 +59,10 @@ export const PRODUCT: Record<Sock | "trio", { src: string; alt: string }> = {
   brown: { src: "/lib/socks/u-brown.webp", alt: "브라운 리브 정장 양말" },
 };
 
+// 기프트 세트 2종 — 쿨(블랙·차콜·네이비) / 웜(블랙·브라운·네이비). Story 섹션 캐러셀에서 쓴다.
 export const STUDIO = {
-  cool: { src: "/lib/studio/hero-cool.webp", alt: "VERNY 기프트 세트 — 박스 · 봉투 · 행택" },
-  warm: { src: "/lib/studio/hero-warm.webp", alt: "VERNY 기프트 세트 — 박스 · 봉투 · 행택" },
+  cool: { src: "/lib/studio/hero-cool.webp", alt: "VERNY 기프트 세트 쿨 — 블랙 · 차콜 · 네이비 3족, 박스와 쇼핑백" },
+  warm: { src: "/lib/studio/hero-warm.webp", alt: "VERNY 기프트 세트 웜 — 블랙 · 브라운 · 네이비 3족, 박스와 쇼핑백" },
 };
 
 // Real product spec (from product-label.png).
