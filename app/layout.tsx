@@ -62,7 +62,7 @@ const JSON_LD = {
       logo: `${SITE_URL}/brand/monogram-mark.png`,
       email: CONTACT_EMAIL,
       sameAs: [INSTAGRAM_URL],
-      address: { "@type": "PostalAddress", addressCountry: "KR", addressLocality: "서울 금천구", streetAddress: "가산디지털2로 98, 2동 110호" },
+      address: { "@type": "PostalAddress", addressCountry: "KR", addressLocality: "서울 금천구", streetAddress: "가산디지털2로 98, 2층 1107호" },
     },
     {
       "@type": "Product",

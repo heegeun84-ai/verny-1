@@ -36,7 +36,7 @@ export default function SiteFooter() {
           <div style={{ display: "flex", flexDirection: "column", gap: 11, lineHeight: 1.7 }}>
             <span style={{ color: "var(--gold)", letterSpacing: "0.14em", fontSize: 11 }}>COMPANY</span>
             <span>㈜베러스 · VERNY</span>
-            <span>서울 금천구 가산디지털2로 98, 2동 110호</span>
+            <span>서울 금천구 가산디지털2로 98, 2층 1107호</span>
             <span>Made in Korea</span>
           </div>
         </div>
