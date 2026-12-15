@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { INSTAGRAM_URL, EXT } from "@/data/social";
 
 export default function HeroVideo() {
   const ref = useRef<HTMLElement>(null);
@@ -132,6 +133,15 @@ export default function HeroVideo() {
           style={{ background: "transparent", borderColor: "rgba(255,255,255,0.6)", color: "#fff" }}
         >
           Explore
+        </a>
+        <a
+          href={INSTAGRAM_URL}
+          {...EXT}
+          className="btn"
+          aria-label="VERNY 인스타그램 (새 창)"
+          style={{ background: "transparent", borderColor: "rgba(255,255,255,0.6)", color: "#fff" }}
+        >
+          Instagram
         </a>
       </motion.div>
 
