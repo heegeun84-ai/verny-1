@@ -121,3 +121,43 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 560px) {
   .section { padding-left: 20px; padding-right: 20px; }
 }
+
+/* ── Stockists (입점 매장 지도) ── */
+.vs { padding: clamp(72px,9vw,128px) clamp(20px,5vw,72px); max-width: 1280px; margin: 0 auto; }
+.vs-head { text-align: center; margin-bottom: clamp(32px,4vw,52px); }
+.vs-head h2 { font-size: clamp(26px,3.2vw,40px); font-weight: 500; color: var(--navy); margin-top: 10px; }
+.vs-head p { color: var(--ink-soft); font-size: 14.5px; margin-top: 12px; }
+.vs-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px,3vw,40px); align-items: start; }
+.vs-map { height: clamp(340px,44vw,520px); border: 1px solid var(--line); background: var(--paper-2); z-index: 0; filter: saturate(.6); }
+.vs-map .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,.75); }
+.vs-pin-wrap { background: none; border: 0; }
+.vs-pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--navy); border: 2px solid #fff; box-shadow: 0 6px 14px rgba(20,33,61,.28); display: grid; place-items: center; transition: background .25s, transform .25s; cursor: pointer; }
+.vs-pin span { transform: rotate(45deg); color: #fff; font: 600 13px/1 var(--font-serif, serif); }
+.vs-pin.on { background: var(--gold); transform: rotate(-45deg) scale(1.12); }
+.vs-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.vs-list button { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 4px; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; color: var(--ink); transition: color .25s; }
+.vs-list button:hover, .vs-list button.on { color: var(--gold); }
+.vs-no { font-size: 13px; color: var(--ink-soft); width: 22px; }
+.vs-li-main { display: flex; flex-direction: column; gap: 3px; }
+.vs-li-main b { font-size: 17px; font-weight: 500; color: var(--navy); }
+.vs-list button.on .vs-li-main b { color: var(--gold); }
+.vs-li-main small { font-size: 12.5px; color: var(--ink-soft); letter-spacing: .02em; }
+.vs-arrow { margin-left: auto; opacity: 0; transform: translateX(-6px); transition: .25s; }
+.vs-list button.on .vs-arrow, .vs-list button:hover .vs-arrow { opacity: 1; transform: none; }
+.vs-card { border: 1px solid var(--line); background: var(--paper); animation: vsIn .5s ease both; }
+@keyframes vsIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.vs-photo { position: relative; aspect-ratio: 1600/1232; overflow: hidden; background: var(--navy-deep); }
+.vs-photo-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: rgba(255,255,255,.85); background: radial-gradient(circle at 50% 40%, #22345a, var(--navy-deep)); }
+.vs-photo-empty span { font-size: 28px; letter-spacing: .32em; text-indent: .32em; color: var(--gold-light); }
+.vs-photo-empty small { font-size: 12px; letter-spacing: .14em; }
+.vs-body { padding: clamp(22px,2.6vw,32px); }
+.vs-body h3 { font-size: clamp(22px,2.4vw,28px); font-weight: 500; color: var(--navy); margin: 8px 0 12px; }
+.vs-body h3 em { font-style: italic; color: var(--gold); }
+.vs-desc { font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
+.vs-meta { margin: 20px 0 0; border-top: 1px solid var(--line); }
+.vs-meta div { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.vs-meta dt { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); padding-top: 2px; }
+.vs-meta dd { margin: 0; color: var(--ink); }
+.vs-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.vs-links .btn { padding: 12px 22px; font-size: 12.5px; }
+@media (max-width: 900px) { .vs-grid { grid-template-columns: 1fr; } }

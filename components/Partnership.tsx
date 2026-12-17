@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import { INSTAGRAM_DM_URL, CONTACT_EMAIL, EXT } from "@/data/social";
 
@@ -77,7 +78,7 @@ export default function Partnership() {
             </div>
             <figcaption style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, paddingTop: 14, fontSize: 13, color: "var(--ink-soft)" }}>
               <span><b style={{ color: "var(--navy)", fontWeight: 600 }}>부천</b> · 맞춤정장 「포*가먼트」 부천점</span>
-              <span style={{ letterSpacing: "0.04em" }}>단품 4색 · 기프트 세트 · 전용 쇼핑백 진열</span>
+              <Link href="/stockists" style={{ letterSpacing: "0.08em", color: "var(--gold)", borderBottom: "1px solid currentColor" }}>입점 매장 지도 보기 →</Link>
             </figcaption>
           </figure>
         </div>
