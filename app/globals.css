@@ -13,6 +13,9 @@
   --navy-deep: #14213d;
   --gold: #b0894f;
   --gold-light: #c9a24b;
+  /* story-first renewal (2026-12-21): 따뜻한 크림 바탕 + '맨살 노출' 경고용 테라코타 */
+  --cream: #f6f1e8;
+  --alert: #b5533c;
   /* type */
   --font-serif: var(--font-serif-next), 'DM Serif Display', Georgia, serif;
   --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;

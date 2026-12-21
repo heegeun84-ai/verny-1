@@ -18,9 +18,10 @@ import { INSTAGRAM_URL, CONTACT_EMAIL } from "@/data/social";
 // OG/canonical 절대경로는 정식 도메인 기준 (lib/site.ts)
 const siteUrl = SITE_URL;
 
-const TITLE = "VERNY — Trust Begins at the Detail";
+// 스토리 퍼스트 리뉴얼(2026-12-21) — "프리미엄" 대신 창업자 스토리와 3대 스펙(27cm·6cm·MADE IN KOREA)을 앞세운다.
+const TITLE = "VERNY — 다리 꼬아도 맨살 보이지 않는 27cm 신사 양말";
 const DESC =
-  "국내 생산 프리미엄 비즈니스 양말 VERNY. 블랙·다크네이비·차콜·브라운 4색, 기프트 세트·전용 쇼핑백. 기업 선물·답례품, 편집샵·복지몰·폐쇄몰 입점 문의. ㈜베러스.";
+  "15년 넘게 매일 구두를 신고 뛰어다닌 비즈니스맨이 직접 만든 양말 VERNY. 다리를 꼬아도 맨살이 보이지 않는 27cm 장목, 흘러내리지 않는 6cm 와이드 밴드, MADE IN KOREA. 블랙·다크네이비·차콜·브라운 4색, 3족 기프트 세트. ㈜베러스.";
 
 export const viewport: Viewport = { themeColor: "#161f32" };
 
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
-    description: "프리미엄 신사 정장 양말 VERNY — 디테일에서 시작되는 신뢰.",
+    description: "다리를 꼬았을 때 맨살이 보이는 게 싫어서 직접 만들었습니다. 27cm · 6cm 와이드 밴드 · MADE IN KOREA.",
     type: "website",
     siteName: "VERNY",
     locale: "ko_KR",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: "프리미엄 신사 정장 양말 VERNY — 디테일에서 시작되는 신뢰.",
+    description: "다리를 꼬았을 때 맨살이 보이는 게 싫어서 직접 만들었습니다. 27cm · 6cm 와이드 밴드 · MADE IN KOREA.",
     images: ["/hero-ad.jpg"],
   },
 };

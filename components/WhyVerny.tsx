@@ -1,12 +1,12 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import Image from "next/image";
 import Reveal from "./Reveal";
 import SelfCheck from "./SelfCheck";
 import BeforeAfter, { type Scene } from "./BeforeAfter";
+import LengthDiagram from "./LengthDiagram";
 
-// Why VERNY — 브랜드 탄생 계기(직군·상황별 발목 노출 NG) → 공감 → 비교 → 셀프 체크 → DM·B2B 문의
-// 전후 비교 장면 — public/lib/why/{key}-before.webp · {key}-after.webp 가 둘 다 있는 장면만 노출 (룩북과 같은 톤의 실사형)
+// WHY VERNY — "스토리 퍼스트" 리뉴얼(2026-12-21): 공감(다리 꼬았을 때 맨살 노출) → 직관 비교 → 해결(27cm 장목).
+// 전후 비교 장면 — public/lib/why/{key}-before.webp · {key}-after.webp 가 둘 다 있는 장면만 노출.
 const has = (src: string) => existsSync(join(process.cwd(), "public", src));
 const SCENES: Scene[] = [
   { key: "cafe", label: "카페 테라스", caption: "카페 테라스에서 다리를 꼬고 앉은 남성" },
@@ -18,36 +18,38 @@ const SCENES: Scene[] = [
   .map((x) => ({ ...x, before: `/lib/why/${x.key}-before.webp`, after: `/lib/why/${x.key}-after.webp` }))
   .filter((x) => has(x.before) && has(x.after));
 
-const COMPARE: [string, string, string][] = [
-  ["길이", "23~25cm — 앉으면 바지 밑단 아래로 맨살 노출", "27cm 장목 — 종아리까지 덮는 설계"],
-  ["밀착", "시간이 지나면 흘러내려 발목에 주름 · 맨살 노출", "립 9:2 조직 · 라이크라 3%로 종일 고정"],
-  ["인상", "캐주얼 · 무심함", "수트와 구두를 잇는 단정한 라인"],
+const COMPARE: { k: string; before: string; after: string }[] = [
+  { k: "길이", before: "23~25cm — 앉으면 바지 밑단 아래로 맨살 노출", after: "27cm — 종아리까지 덮는 장목 설계" },
+  { k: "밴드", before: "좁은 밴드가 조이거나, 늘어나 흘러내림", after: "6cm 와이드 밴드 · 9×2 립 · 라이크라 3%로 종일 고정" },
+  { k: "인상", before: "캐주얼 · 무심함", after: "수트와 구두를 잇는 단정한 라인" },
 ];
 
 export default function WhyVerny() {
   return (
-    <section id="why" className="section" style={{ borderTop: "1px solid var(--line)", wordBreak: "keep-all" }}>
+    <section id="why" className="section" style={{ borderTop: "1px solid var(--line)", background: "var(--paper)", wordBreak: "keep-all" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-        {/* 1. 훅 — 브랜드 탄생 계기 */}
+        {/* 1. 공감 — 창업자도 똑같이 겪었던 장면 */}
         <Reveal>
-          <div style={{ textAlign: "center", maxWidth: 700, margin: "0 auto clamp(36px,5vw,56px)" }}>
-            <span className="eyebrow">Why VERNY</span>
+          <div style={{ textAlign: "center", maxWidth: 720, margin: "0 auto clamp(36px,5vw,56px)" }}>
+            <span className="eyebrow">Why VERNY · 공감</span>
             <h2 className="serif" style={{ fontSize: "clamp(26px,3.4vw,40px)", fontWeight: 500, color: "var(--navy)", lineHeight: 1.35, margin: "12px 0 18px" }}>
-              이 장면 때문에
+              그 장면,
               <br />
-              VERNY를 만들었습니다.
+              저도 너무 싫었습니다.
             </h2>
             <p style={{ fontSize: 15, lineHeight: 1.85, color: "var(--ink-soft)", margin: 0 }}>
-              다리 꼬고 앉는 순간, 프로의 인상이 완성되거나 무너집니다.
+              바쁘게 뛰어다니며 15년 넘게 구두를 신었습니다.
               <br />
-              VERNY는 발목 노출 없는 롱호스/장목 설계로 수트의 품격을 지킵니다.
+              다리를 꼬면 바지 밑단 아래로 맨살과 다리털이 보이고, 오후만 되면 양말이 발목까지 흘러내렸습니다.
+              <br />
+              좋은 정장도 양말 한 켤레에서 무너지는 순간이 있었습니다.
             </p>
           </div>
         </Reveal>
 
-        {/* 3. 비교 — 일반 양말 vs VERNY */}
+        {/* 2. 직관 비교 — 시중 짧은 양말 vs VERNY 27cm */}
         <Reveal>
-          <div style={{ marginTop: "clamp(56px,7vw,96px)" }}>
+          <div>
             <div style={{ textAlign: "center", marginBottom: 28 }}>
               <span className="eyebrow">The Difference</span>
               <h3 className="serif" style={{ fontSize: "clamp(22px,2.8vw,32px)", fontWeight: 500, color: "var(--navy)", marginTop: 8 }}>
@@ -55,16 +57,27 @@ export default function WhyVerny() {
               </h3>
             </div>
             {SCENES.length > 0 && <BeforeAfter scenes={SCENES} />}
-            <dl style={{ margin: "24px 0 0", borderTop: "1px solid var(--line)" }}>
-              {COMPARE.map(([k, a, b]) => (
-                <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(56px,90px) 1fr 1fr", gap: 14, padding: "14px 0", borderBottom: "1px solid var(--line)", fontSize: 13.5, lineHeight: 1.6 }}>
-                  <dt style={{ fontSize: 11, letterSpacing: "0.14em", color: "var(--gold)", paddingTop: 2 }}>{k}</dt>
-                  <dd style={{ margin: 0, color: "var(--ink-soft)" }}>{a}</dd>
-                  <dd style={{ margin: 0, color: "var(--navy)", fontWeight: 600 }}>{b}</dd>
+
+            <dl className="wv-cmp">
+              <div className="wv-row wv-head">
+                <span aria-hidden />
+                <span className="wv-b-col">시중 일반 양말</span>
+                <span className="wv-a-col">VERNY 27cm</span>
+              </div>
+              {COMPARE.map((r) => (
+                <div key={r.k} className="wv-row">
+                  <dt>{r.k}</dt>
+                  <dd className="wv-b">{r.before}</dd>
+                  <dd className="wv-a">{r.after}</dd>
                 </div>
               ))}
             </dl>
           </div>
+        </Reveal>
+
+        {/* 3. 도식 — 양말 길이를 0~30cm 자로 비교 */}
+        <Reveal>
+          <LengthDiagram />
         </Reveal>
 
         {/* 4. 셀프 체크 + 행동 유도 */}
@@ -86,6 +99,21 @@ export default function WhyVerny() {
           </div>
         </Reveal>
       </div>
+
+      <style>{`
+        .wv-cmp { margin: 28px 0 0; border-top: 1px solid var(--navy); }
+        .wv-row { display: grid; grid-template-columns: minmax(48px, 84px) 1fr 1fr; gap: 12px 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.65; align-items: start; }
+        .wv-head { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+        .wv-b-col { color: var(--alert); font-weight: 600; }
+        .wv-a-col { color: var(--navy); font-weight: 700; }
+        .wv-row dt { font-size: 11.5px; letter-spacing: 0.14em; color: var(--gold); padding-top: 3px; font-weight: 500; }
+        .wv-b { margin: 0; color: var(--ink-soft); }
+        .wv-a { margin: 0; color: var(--navy); font-weight: 600; }
+        @media (max-width: 640px) {
+          .wv-row { grid-template-columns: 40px 1fr 1fr; gap: 8px 12px; font-size: 12.5px; padding: 13px 0; }
+          .wv-head { font-size: 10px; letter-spacing: 0.1em; }
+        }
+      `}</style>
     </section>
   );
 }
