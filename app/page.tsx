@@ -15,8 +15,8 @@ import Contact from "@/components/Contact";
 export default function Home() {
   return (
     <Shell>
-      {/* 홈 히어로 이미지 = LCP 요소. 고우선 프리로드로 첫 페인트 앞당김 */}
-      <link rel="preload" as="image" href="/lib/foot/sb5-derby-navy.webp" fetchPriority="high" />
+      {/* 홈 히어로 이미지 = LCP 요소 (실제 VERNY 차콜 9×2 립 실사). 고우선 프리로드로 첫 페인트 앞당김 */}
+      <link rel="preload" as="image" href="/lib/socks/u-charcoal-detail.webp" fetchPriority="high" />
       <StoryHero />
       <WhyVerny />
       <TheCraft />

@@ -17,7 +17,7 @@ export default function LengthDiagram() {
   return (
     <div className="ld">
       <div className="ld-head">
-        <span className="eyebrow">Length, at a glance</span>
+        <span className="ld-label">길이 비교</span>
         <h3 className="serif">양말 길이, 숫자로 보면</h3>
         <p>
           다리를 꼬면 바지 밑단이 종아리 쪽으로 올라옵니다. 시중 양말(23~25cm)은 그 구간에 닿지 못해 맨살이 드러나고,
@@ -143,34 +143,35 @@ export default function LengthDiagram() {
           background: var(--paper-2);
           word-break: keep-all;
         }
-        .ld-head { text-align: center; max-width: 680px; margin: 0 auto clamp(16px, 2vw, 26px); }
+        .ld-head { text-align: center; max-width: 760px; margin: 0 auto clamp(18px, 2.2vw, 28px); }
+        .ld-label { display: inline-block; font-size: 15px; font-weight: 600; color: var(--gold); letter-spacing: 0.01em; }
         .ld-head h3 {
-          font-size: clamp(20px, 2.4vw, 28px);
+          font-size: clamp(22px, 2.6vw, 30px);
           font-weight: 500;
           color: var(--navy);
-          margin: 8px 0 10px;
+          margin: 8px 0 12px;
         }
-        .ld-head p { font-size: 14px; line-height: 1.8; color: var(--ink-soft); margin: 0; }
+        .ld-head p { font-size: clamp(16px, 1.05vw, 17.5px); line-height: 1.85; color: #3a414c; margin: 0; }
         .ld-scroll { overflow-x: auto; max-width: 900px; margin: 0 auto; -webkit-overflow-scrolling: touch; }
-        .ld-scroll svg { display: block; width: 100%; min-width: 620px; height: auto; font-family: var(--font-body); }
-        .ld-zone { font-size: 11.5px; fill: #8f6f3a; font-weight: 600; letter-spacing: 0.01em; }
-        .ld-row { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
-        .ld-row tspan { font-weight: 500; font-size: 12px; fill: var(--ink-soft); }
+        .ld-scroll svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font-body); }
+        .ld-zone { font-size: 13.5px; fill: #8f6f3a; font-weight: 600; letter-spacing: 0.01em; }
+        .ld-row { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+        .ld-row tspan { font-weight: 500; font-size: 14px; fill: var(--ink-soft); }
         .ld-row-before { fill: #5d5b55; }
         .ld-row-after { fill: var(--navy-deep); }
-        .ld-verdict { font-size: 12.5px; font-weight: 700; }
+        .ld-verdict { font-size: 15px; font-weight: 700; }
         .ld-bad { fill: var(--alert); }
         .ld-good { fill: var(--navy-deep); }
-        .ld-band { font-size: 11.5px; fill: #8f6f3a; font-weight: 600; }
-        .ld-tick { font-size: 11px; fill: #8f8c84; }
-        .ld-axis-label { font-size: 10.5px; fill: #a09c92; letter-spacing: 0.08em; }
-        .ld-note { margin: 14px 0 0; text-align: center; font-size: 11px; color: #9a968c; letter-spacing: 0.02em; }
+        .ld-band { font-size: 13.5px; fill: #8f6f3a; font-weight: 600; }
+        .ld-tick { font-size: 12.5px; fill: #8f8c84; }
+        .ld-axis-label { font-size: 12.5px; fill: #a09c92; letter-spacing: 0.06em; }
+        .ld-note { margin: 16px 0 0; text-align: center; font-size: 13.5px; color: #8a857a; letter-spacing: 0.01em; }
 
         /* 모바일용 CSS 막대 도식 — 데스크톱에서는 숨긴다 */
         .ldm { display: none; }
 
         @media (max-width: 700px) {
-          .ld-head p { font-size: 13px; }
+          .ld-head p { font-size: 15.5px; }
           .ld-scroll { display: none; }
           .ldm { display: block; position: relative; padding-top: 8px; }
           .ldm-zoneband {
@@ -181,8 +182,8 @@ export default function LengthDiagram() {
           }
           .ldm-row { position: relative; margin-bottom: 16px; }
           .ldm-top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-          .ldm-top b { font-size: 13.5px; letter-spacing: -0.01em; }
-          .ldm-top span { font-size: 11.5px; color: var(--ink-soft); }
+          .ldm-top b { font-size: 15.5px; letter-spacing: -0.01em; }
+          .ldm-top span { font-size: 14px; color: var(--ink-soft); }
           .ldm-before { color: #5d5b55; }
           .ldm-after { color: var(--navy-deep); }
           .ldm-track { position: relative; height: 26px; background: #efebe1; border-radius: 2px; }
@@ -199,15 +200,15 @@ export default function LengthDiagram() {
             background: repeating-linear-gradient(90deg, #2f466f 0 4px, #1b2a4a 4px 7px);
             border-radius: 0 2px 2px 0;
           }
-          .ldm-bandlabel { margin-top: 5px; text-align: right; font-size: 11px; font-weight: 600; color: #8f6f3a; }
-          .ldm-verdict { margin-top: 6px; font-size: 12.5px; font-weight: 700; text-align: right; }
+          .ldm-bandlabel { margin-top: 5px; text-align: right; font-size: 13.5px; font-weight: 600; color: #8f6f3a; }
+          .ldm-verdict { margin-top: 6px; font-size: 15px; font-weight: 700; text-align: right; }
           .ldm-bad { color: var(--alert); }
           .ldm-good { color: var(--navy-deep); }
-          .ldm-ruler { position: relative; height: 18px; margin-top: 4px; border-top: 1px solid #d6d2c8; }
-          .ldm-ruler span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 10.5px; color: #8f8c84; white-space: nowrap; }
+          .ldm-ruler { position: relative; height: 20px; margin-top: 4px; border-top: 1px solid #d6d2c8; }
+          .ldm-ruler span { position: absolute; top: 5px; transform: translateX(-50%); font-size: 12.5px; color: #8f8c84; white-space: nowrap; }
           .ldm-ruler span:first-child { transform: none; }
           .ldm-ruler span:last-child { transform: translateX(-100%); }
-          .ldm-legend { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 11px; color: #8f8c84; line-height: 1.5; }
+          .ldm-legend { display: flex; align-items: flex-start; gap: 6px; margin-top: 14px; font-size: 13.5px; color: #8f8c84; line-height: 1.55; }
           .ldm-legend i { flex: none; width: 10px; height: 10px; margin-top: 2px; background: rgba(176, 137, 79, 0.25); border: 1px dashed #b0894f; }
         }
       `}</style>

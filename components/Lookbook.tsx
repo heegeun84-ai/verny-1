@@ -45,7 +45,7 @@ export default function Lookbook() {
         .lb-tile:hover .lb-img { transform: scale(1.05); }
         .lb-cap {
           position: absolute; left: 0; right: 0; bottom: 0;
-          padding: 26px 16px 14px; color: #fff; font-size: 11px; letter-spacing: 0.06em;
+          padding: 26px 16px 14px; color: #fff; font-size: 14px; letter-spacing: 0.01em;
           background: linear-gradient(transparent, rgba(20,33,61,0.72));
           opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s;
         }

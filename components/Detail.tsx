@@ -45,12 +45,12 @@ export default function Detail() {
         .dt-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
         .dt-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
         .dt-name { font-size: clamp(17px, 1.6vw, 21px); color: var(--navy); }
-        .dt-ko { margin-left: auto; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-soft); }
+        .dt-ko { margin-left: auto; font-size: 13px; letter-spacing: 0.02em; color: var(--ink-soft); }
         .dt-fig { margin: 0; }
         .dt-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
         .dt-img img { transition: transform 1.1s cubic-bezier(.22,1,.36,1); }
         .dt-fig:hover .dt-img img { transform: scale(1.04); }
-        .dt-cap { padding-top: 8px; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+        .dt-cap { padding-top: 8px; font-size: 13px; letter-spacing: 0.04em; color: var(--ink-soft); }
         @media (max-width: 900px) { .dt-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; } }
       `}</style>
     </section>

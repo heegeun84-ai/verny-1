@@ -4,10 +4,12 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { INSTAGRAM_DM_URL, EXT } from "@/data/social";
 import { FOUNDER_STORY, CORE_SPECS } from "@/data/story";
+import { Rich } from "./Rich";
 
-// 홈 히어로 — "스토리 퍼스트" 리뉴얼(2026-12-21).
-// 영상·슬로건 중심의 럭셔리 톤 대신, 창업자가 직접 겪은 불편과 이유를 첫 화면에서 3초 안에 전달한다.
-// ① 새 헤드라인(맨살 노출이 싫었다) ② 서브 스토리 ③ 27cm · 6cm · MADE IN KOREA 핵심 배지 ④ 구매/스토리 CTA
+// 홈 히어로 — "스토리 퍼스트" 리뉴얼 2차 수정(2026-12-21).
+// ① 창업자 스토리 헤드라인(맨살 볼드+하이라이트) ② 서브 스토리(핵심 구절 하이라이트)
+// ③ 27cm · 6cm · MADE IN KOREA 스펙 한 줄(박스 나열 대신 단정한 구분선)
+// ④ 이미지 — AI 생성 컷을 빼고, 실제 VERNY 차콜 양말의 9×2 립·6cm 와이드 밴드 확대 실사로 교체.
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function StoryHero() {
@@ -20,14 +22,14 @@ export default function StoryHero() {
   return (
     <section id="hero" className="sh">
       <div className="sh-copy">
-        <motion.span
-          className="eyebrow sh-eyebrow"
+        <motion.p
+          className="sh-label"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          {FOUNDER_STORY.eyebrow} <span aria-hidden>·</span> 창업자 이야기
-        </motion.span>
+          {FOUNDER_STORY.label}
+        </motion.p>
 
         <motion.h1
           className="sh-h1"
@@ -56,27 +58,27 @@ export default function StoryHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.24, ease: EASE }}
         >
-          {FOUNDER_STORY.lead}
+          <Rich text={FOUNDER_STORY.lead} />
         </motion.p>
 
         <motion.div
-          className="sh-badges"
+          className="sh-specs"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
           aria-label="VERNY 핵심 스펙"
         >
           {CORE_SPECS.map((s) => (
-            <div key={s.key} className="sh-badge">
+            <div key={s.key} className="sh-spec">
               {s.unit ? (
-                <div className="sh-num">
+                <span className="sh-num">
                   {s.figure}
                   <span className="sh-unit">{s.unit}</span>
-                </div>
+                </span>
               ) : (
-                <div className="sh-num sh-num-word">{s.figure}</div>
+                <span className="sh-num sh-num-word">{s.figure}</span>
               )}
-              <div className="sh-badge-label">{s.badgeLabel}</div>
+              <span className="sh-spec-label">{s.badgeLabel}</span>
             </div>
           ))}
         </motion.div>
@@ -101,7 +103,7 @@ export default function StoryHero() {
           className="sh-dm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.68 }}
+          transition={{ duration: 0.8, delay: 0.68, ease: EASE }}
         >
           구매 문의는 Instagram DM으로 <span aria-hidden>→</span>
         </motion.a>
@@ -125,19 +127,20 @@ export default function StoryHero() {
             fill
             priority
             sizes="(max-width: 1080px) 100vw, 50vw"
-            style={{ objectFit: "cover", objectPosition: "46% 52%" }}
+            style={{ objectFit: "cover", objectPosition: "58% 50%" }}
           />
         </motion.div>
         <div className="sh-note">
+          <span className="sh-note-tag">실제 제품 사진</span>
           <strong>{FOUNDER_STORY.note}</strong>
-          <span>{FOUNDER_STORY.noteSub}</span>
+          <span className="sh-note-sub">{FOUNDER_STORY.noteSub}</span>
         </div>
       </motion.div>
 
       <style>{`
         .sh {
           display: grid;
-          grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+          grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
           min-height: 100vh;
           background: var(--cream);
           position: relative;
@@ -147,18 +150,34 @@ export default function StoryHero() {
           flex-direction: column;
           justify-content: center;
           align-items: flex-start;
-          padding: clamp(40px, 5.4vw, 96px);
-          padding-right: clamp(28px, 4vw, 72px);
+          padding: clamp(40px, 5vw, 92px);
+          padding-right: clamp(28px, 3.6vw, 64px);
         }
-        .sh-eyebrow { color: var(--gold); letter-spacing: 0.24em; }
+        .sh-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          margin: 0;
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--gold);
+          letter-spacing: 0.01em;
+        }
+        .sh-label::before {
+          content: "";
+          display: inline-block;
+          width: 22px;
+          height: 1px;
+          background: var(--gold);
+        }
         .sh-h1 {
           font-family: var(--font-body);
           font-weight: 800;
-          font-size: clamp(32px, 4vw, 58px);
-          line-height: 1.24;
+          font-size: clamp(34px, 3.9vw, 58px);
+          line-height: 1.26;
           letter-spacing: -0.025em;
           color: var(--navy-deep);
-          margin: 18px 0 0;
+          margin: 16px 0 0;
           word-break: keep-all;
         }
         .sh-mark {
@@ -166,42 +185,42 @@ export default function StoryHero() {
           padding: 0 3px;
         }
         .sh-lead {
-          max-width: 34em;
+          max-width: 31em;
           margin: 26px 0 0;
-          font-size: clamp(15px, 1.2vw, 17px);
-          line-height: 1.92;
-          color: #3d434d;
+          font-size: clamp(16.5px, 1.2vw, 18.5px);
+          line-height: 1.85;
+          color: #363d48;
           font-weight: 400;
           word-break: keep-all;
         }
-        .sh-badges {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 10px;
-          margin-top: clamp(26px, 3vw, 40px);
+        .sh-specs {
+          display: flex;
+          flex-wrap: wrap;
           width: 100%;
-          max-width: 560px;
+          max-width: 600px;
+          margin-top: clamp(26px, 2.8vw, 38px);
+          border-top: 1px solid rgba(27, 42, 74, 0.2);
+          border-bottom: 1px solid rgba(27, 42, 74, 0.2);
         }
-        .sh-badge {
+        .sh-spec {
           display: flex;
           flex-direction: column;
-          gap: 7px;
-          padding: 15px 14px 13px;
-          background: #fff;
-          border: 1px solid rgba(27, 42, 74, 0.14);
-          border-top: 3px solid var(--navy);
-          border-radius: 2px;
+          gap: 3px;
+          padding: 14px 24px 13px 0;
+        }
+        .sh-spec + .sh-spec {
+          border-left: 1px solid rgba(27, 42, 74, 0.16);
+          padding-left: 24px;
         }
         .sh-num {
           display: flex;
           align-items: baseline;
-          font-size: clamp(23px, 2.3vw, 32px);
+          font-size: clamp(25px, 2.2vw, 32px);
           font-weight: 800;
-          line-height: 1;
+          line-height: 1.1;
           letter-spacing: -0.02em;
           color: var(--navy-deep);
           font-variant-numeric: tabular-nums;
-          min-height: 32px;
         }
         .sh-unit {
           font-size: 0.5em;
@@ -211,20 +230,21 @@ export default function StoryHero() {
           color: var(--navy);
         }
         .sh-num-word {
-          font-size: clamp(11.5px, 1vw, 14.5px);
+          font-size: clamp(14.5px, 1.25vw, 18px);
           font-weight: 800;
-          letter-spacing: 0.07em;
-          line-height: 1.22;
+          letter-spacing: 0.02em;
+          line-height: 1.25;
           align-items: center;
+          min-height: 36px;
           white-space: normal;
           word-break: keep-all;
         }
-        .sh-badge-label {
-          font-size: clamp(11px, 0.95vw, 12.5px);
+        .sh-spec-label {
+          font-size: clamp(14px, 0.98vw, 15px);
           font-weight: 500;
           color: var(--ink-soft);
           letter-spacing: 0.01em;
-          line-height: 1.35;
+          line-height: 1.4;
         }
         .sh-cta {
           display: flex;
@@ -239,12 +259,12 @@ export default function StoryHero() {
         }
         .sh-btn-primary:hover { background: var(--gold); border-color: var(--gold); }
         .sh-dm {
-          margin-top: 18px;
-          font-size: 12.5px;
-          letter-spacing: 0.04em;
+          margin-top: 20px;
+          font-size: 15px;
+          letter-spacing: 0.01em;
           color: var(--ink-soft);
-          border-bottom: 1px solid rgba(106, 106, 100, 0.4);
-          padding-bottom: 2px;
+          border-bottom: 1px solid rgba(106, 106, 100, 0.45);
+          padding-bottom: 3px;
           transition: color 0.25s, border-color 0.25s;
         }
         .sh-dm:hover { color: var(--navy); border-color: var(--navy); }
@@ -263,26 +283,32 @@ export default function StoryHero() {
           bottom: clamp(14px, 2vw, 26px);
           display: flex;
           flex-direction: column;
-          gap: 4px;
-          padding: 13px 18px 12px;
-          background: rgba(255, 255, 255, 0.93);
+          gap: 5px;
+          padding: 15px 20px 14px;
+          background: rgba(255, 255, 255, 0.94);
           border-left: 3px solid var(--gold);
           -webkit-backdrop-filter: blur(6px);
           backdrop-filter: blur(6px);
           color: var(--navy-deep);
         }
+        .sh-note-tag {
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--gold);
+          letter-spacing: 0.02em;
+        }
         .sh-note strong {
-          font-size: clamp(13.5px, 1.15vw, 15.5px);
+          font-size: clamp(16px, 1.2vw, 18.5px);
           font-weight: 700;
           letter-spacing: -0.01em;
           line-height: 1.45;
           word-break: keep-all;
         }
-        .sh-note span {
-          font-size: 10px;
-          letter-spacing: 0.2em;
-          color: var(--gold);
-          font-weight: 500;
+        .sh-note-sub {
+          font-size: clamp(14px, 0.98vw, 15px);
+          color: var(--ink-soft);
+          font-weight: 400;
+          line-height: 1.5;
         }
 
         @media (max-width: 1080px) {
@@ -294,10 +320,16 @@ export default function StoryHero() {
           .sh-vis { aspect-ratio: 4 / 4.3; }
           .sh-lead { margin-top: 20px; }
         }
-        @media (max-width: 420px) {
-          .sh-badges { gap: 7px; }
-          .sh-badge { padding: 12px 10px 11px; }
-          .sh-num-word { font-size: 10.5px; letter-spacing: 0.02em; }
+        @media (max-width: 560px) {
+          .sh-h1 { font-size: clamp(30px, 9vw, 38px); }
+          .sh-specs { border-bottom: none; }
+          .sh-spec { flex: 1 1 30%; padding: 12px 10px 10px 0; }
+          .sh-spec + .sh-spec { padding-left: 12px; }
+          .sh-num { font-size: 24px; }
+          .sh-num-word { font-size: 13px; min-height: 30px; }
+          .sh-spec-label { font-size: 14px; }
+          .sh-cta .btn { flex: 1 1 auto; justify-content: center; padding: 15px 18px; }
+          .sh-note { padding: 13px 15px 12px; }
         }
       `}</style>
     </section>
