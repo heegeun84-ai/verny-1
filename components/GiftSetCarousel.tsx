@@ -140,15 +140,15 @@ export default function GiftSetCarousel() {
         .gs-tabs { display: flex; gap: 20px; }
         .gs-tab {
           background: none; border: 0; padding: 0 0 5px; cursor: pointer;
-          font-family: var(--font-body); font-size: 10.5px; letter-spacing: 0.2em;
-          text-transform: uppercase; color: var(--ink-soft);
+          font-family: var(--font-body); font-size: 13.5px; letter-spacing: 0.02em;
+          color: var(--ink-soft); font-weight: 500;
           border-bottom: 1px solid transparent;
           transition: color .3s, border-color .3s;
         }
         .gs-tab:hover { color: var(--navy); }
-        .gs-tab[data-active="true"] { color: var(--navy); border-bottom-color: var(--navy); }
+        .gs-tab[data-active="true"] { color: var(--navy); border-bottom-color: var(--navy); font-weight: 700; }
         .gs-tab:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
-        .gs-colors { font-size: 10.5px; letter-spacing: 0.14em; color: var(--ink-soft); }
+        .gs-colors { font-size: 14px; letter-spacing: 0.01em; color: var(--ink-soft); }
 
         @media (max-width: 560px) {
           .gs-btn { width: 36px; height: 36px; }

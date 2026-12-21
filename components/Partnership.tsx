@@ -34,7 +34,7 @@ export default function Partnership() {
               <br />
               가장 품격 있는 선물로.
             </h2>
-            <p style={{ fontSize: 14, lineHeight: 1.85, color: "var(--ink-soft)", margin: "0 0 28px" }}>
+            <p style={{ fontSize: "clamp(16px,1.1vw,17px)", lineHeight: 1.85, color: "#3a414c", margin: "0 0 28px" }}>
               VERNY는 국내 생산 프리미엄 비즈니스 양말 브랜드로, 기업 임직원 선물, VIP 답례품,
               오프라인 편집샵 및 복지몰·폐쇄몰 입점을 함께합니다. 블랙·다크네이비·차콜·브라운 4종
               컬러와 고급 매트 네이비 기프트 박스, 전용 쇼핑백 패키지로 구성됩니다.
@@ -43,8 +43,8 @@ export default function Partnership() {
             <dl style={{ borderTop: "1px solid var(--line)", margin: "0 0 30px" }}>
               {POINTS.map(([k, v]) => (
                 <div key={k} style={{ display: "flex", gap: 18, padding: "14px 0", borderBottom: "1px solid var(--line)", flexWrap: "wrap" }}>
-                  <dt style={{ minWidth: 86, fontSize: 11, letterSpacing: "0.14em", color: "var(--gold)", paddingTop: 2 }}>{k}</dt>
-                  <dd style={{ flex: 1, minWidth: 200, margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "var(--ink)" }}>{v}</dd>
+                  <dt style={{ minWidth: 92, fontSize: 13.5, letterSpacing: "0.02em", fontWeight: 600, color: "var(--gold)", paddingTop: 2 }}>{k}</dt>
+                  <dd style={{ flex: 1, minWidth: 200, margin: 0, fontSize: 15.5, lineHeight: 1.65, color: "var(--ink)" }}>{v}</dd>
                 </div>
               ))}
             </dl>
@@ -76,7 +76,7 @@ export default function Partnership() {
                 style={{ objectFit: "cover" }}
               />
             </div>
-            <figcaption style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, paddingTop: 14, fontSize: 13, color: "var(--ink-soft)" }}>
+            <figcaption style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, paddingTop: 14, fontSize: 14.5, color: "var(--ink-soft)" }}>
               <span><b style={{ color: "var(--navy)", fontWeight: 600 }}>부천</b> · 맞춤정장 「포*가먼트」 부천점</span>
               <Link href="/stockists" style={{ letterSpacing: "0.08em", color: "var(--gold)", borderBottom: "1px solid currentColor" }}>입점 매장 지도 보기 →</Link>
             </figcaption>

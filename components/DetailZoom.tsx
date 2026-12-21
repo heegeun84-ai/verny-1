@@ -144,8 +144,8 @@ export default function DetailZoom({
                 <div
                   style={{
                     marginTop: 7,
-                    fontSize: 10.5,
-                    letterSpacing: "0.26em",
+                    fontSize: 13.5,
+                    letterSpacing: "0.12em",
                     color: "var(--gold-light)",
                   }}
                 >
